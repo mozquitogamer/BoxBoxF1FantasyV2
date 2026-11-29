@@ -48,7 +48,7 @@
       "temp_min": 20.1,
       "precip_probability_max": 0,
       "precip_sum_mm": 0.0,
-      "wind_max_kmh": 12.4,
+      "wind_max_kmh": 10.5,
       "weather_description": "Overcast",
       "weather_category": "overcast",
       "weather_icon": "\u2601\ufe0f",
@@ -283,8 +283,8 @@
       "date": "2026-11-29",
       "rain_probability": 0,
       "rain_risk": "NONE",
-      "avg_temp": 26.5,
-      "avg_wind": 10.7,
+      "avg_temp": 26.4,
+      "avg_wind": 8.9,
       "total_precip_mm": 0.0,
       "weather_description": "Overcast",
       "weather_category": "overcast",
@@ -312,11 +312,11 @@
         },
         {
           "hour": 15,
-          "temp": 26.3,
-          "humidity": 50,
+          "temp": 26.1,
+          "humidity": 55,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 12.4,
+          "windspeed": 8.7,
           "windgusts": 19.4,
           "weather_code": 3
         },
@@ -326,17 +326,17 @@
           "humidity": 54,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 12.3,
-          "windgusts": 19.1,
+          "windspeed": 8.7,
+          "windgusts": 14.4,
           "weather_code": 3
         }
       ]
     }
   ],
-  "last_updated": "2026-11-29T14:46:45Z",
-  "next_update": "2026-11-29T20:46:45Z",
+  "last_updated": "2026-11-29T23:30:55Z",
+  "next_update": "2026-11-30T05:30:55Z",
   "data_source": "Open-Meteo (open-meteo.com)",
-  "forecast_snapshot_id": "2026-11-29T14-46-45.640167Z",
-  "forecast_retrieved_at": "2026-11-29T14:46:45.640167+00:00",
-  "forecast_archive_path": "data/forecasts/weather/year2026/round24/2026-11-29T14-46-45.640167Z_open_meteo.json"
+  "forecast_snapshot_id": "2026-11-29T23-30-55.543994Z",
+  "forecast_retrieved_at": "2026-11-29T23:30:55.543994+00:00",
+  "forecast_archive_path": "data/forecasts/weather/year2026/round24/2026-11-29T23-30-55.543994Z_open_meteo.json"
 }
