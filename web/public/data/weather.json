@@ -44,11 +44,11 @@
     },
     {
       "date": "2026-11-29",
-      "temp_max": 27.5,
-      "temp_min": 20.6,
+      "temp_max": 27.2,
+      "temp_min": 20.1,
       "precip_probability_max": 0,
       "precip_sum_mm": 0.0,
-      "wind_max_kmh": 13.2,
+      "wind_max_kmh": 12.4,
       "weather_description": "Overcast",
       "weather_category": "overcast",
       "weather_icon": "\u2601\ufe0f",
@@ -283,8 +283,8 @@
       "date": "2026-11-29",
       "rain_probability": 0,
       "rain_risk": "NONE",
-      "avg_temp": 26.8,
-      "avg_wind": 11.3,
+      "avg_temp": 26.5,
+      "avg_wind": 10.7,
       "total_precip_mm": 0.0,
       "weather_description": "Overcast",
       "weather_category": "overcast",
@@ -292,51 +292,51 @@
       "hourly": [
         {
           "hour": 13,
-          "temp": 27.4,
-          "humidity": 47,
+          "temp": 27.1,
+          "humidity": 49,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 9.4,
-          "windgusts": 16.2,
-          "weather_code": 1
+          "windspeed": 7.6,
+          "windgusts": 14.0,
+          "weather_code": 2
         },
         {
           "hour": 14,
-          "temp": 27.1,
-          "humidity": 47,
+          "temp": 26.6,
+          "humidity": 52,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 11.2,
-          "windgusts": 18.7,
-          "weather_code": 3
+          "windspeed": 10.5,
+          "windgusts": 18.0,
+          "weather_code": 1
         },
         {
           "hour": 15,
-          "temp": 26.7,
-          "humidity": 47,
+          "temp": 26.3,
+          "humidity": 50,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 11.9,
+          "windspeed": 12.4,
           "windgusts": 19.4,
           "weather_code": 3
         },
         {
           "hour": 16,
-          "temp": 25.9,
-          "humidity": 56,
+          "temp": 25.8,
+          "humidity": 54,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 12.6,
+          "windspeed": 12.3,
           "windgusts": 19.1,
           "weather_code": 3
         }
       ]
     }
   ],
-  "last_updated": "2026-11-29T04:42:34Z",
-  "next_update": "2026-11-29T10:42:34Z",
+  "last_updated": "2026-11-29T14:46:45Z",
+  "next_update": "2026-11-29T20:46:45Z",
   "data_source": "Open-Meteo (open-meteo.com)",
-  "forecast_snapshot_id": "2026-11-29T04-42-34.895975Z",
-  "forecast_retrieved_at": "2026-11-29T04:42:34.895975+00:00",
-  "forecast_archive_path": "data/forecasts/weather/year2026/round24/2026-11-29T04-42-34.895975Z_open_meteo.json"
+  "forecast_snapshot_id": "2026-11-29T14-46-45.640167Z",
+  "forecast_retrieved_at": "2026-11-29T14:46:45.640167+00:00",
+  "forecast_archive_path": "data/forecasts/weather/year2026/round24/2026-11-29T14-46-45.640167Z_open_meteo.json"
 }
