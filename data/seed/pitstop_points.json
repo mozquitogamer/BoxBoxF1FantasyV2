@@ -1,7 +1,7 @@
 {
   "_comment": "MANUALLY-recorded official F1 Fantasy PIT-STOP points per constructor per round (bracket points + fastest-stop bonus; race-fastest-lap NOT included). Round keys are INTERNAL (cancelled R4/R5 skipped; Miami=R6). Filled through R14 from official Fantasy totals. 0 = scored nothing.",
   "season": 2026,
-  "last_updated": "2026-11-22",
+  "last_updated": "2026-11-30",
   "rounds": {
     "1": {
       "mercedes": 15,
@@ -275,6 +275,19 @@
       "racing_bulls": 10,
       "williams": 0,
       "cadillac": 2
+    },
+    "24": {
+      "mercedes": 5,
+      "mclaren": 5,
+      "red_bull": 5,
+      "ferrari": 5,
+      "audi": 10,
+      "racing_bulls": 15,
+      "cadillac": 2,
+      "williams": 5,
+      "alpine": 2,
+      "haas": 0,
+      "aston_martin": 2
     }
   }
 }

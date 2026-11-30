@@ -280,7 +280,12 @@ def reconcile_actuals(round_num):
                             'overtakes_made': int(overtakes), 'positions_gained': max(0, driver['positions_gained']),
                             'positions_lost': max(0, -driver['positions_gained']), 'sprint_positions_gained': 0,
                             'sprint_positions_lost': 0, 'sprint_overtakes': int(sprint_overtakes)})
-        driver.update(quali_points=number(official['QualifyingPoints'], 'qualifying points'),
+        qualifying_points = number(official['QualifyingPoints'], 'qualifying points')
+        # A provider can omit Q1 times for the whole field. The official game
+        # score confirms whether a no-time penalty actually applied.
+        driver.update(quali_points=qualifying_points,
+                      quali_no_time=qualifying_points == calculator.QUALIFYING_NC_DSQ_PENALTY
+                                    and not driver.get('is_quali_dsq', False),
                       race_points=official_race, sprint_points=number(official.get('SprintPoints') or 0, 'sprint points'),
                       overtakes=int(overtakes), overtake_points=int(overtakes), overtake_source='official_session_reconciliation',
                       total_points=number(official['GamedayPoints'], 'total points'))
@@ -302,6 +307,8 @@ def reconcile_actuals(round_num):
             raise PendingData(f'Cannot reconcile official pit points for {cid}')
         pits[cid] = int(pit_points)
         constructor.update(pitstop_points=int(pit_points), pitstop_source='official_session_reconciliation',
+                           pitstop_points_source='official_session_reconciliation',
+                           dsq_penalty=quali_dsq + dsq,
                            sprint_points=number(official.get('SprintPoints') or 0, 'constructor sprint'),
                            total_points=number(official['GamedayPoints'], 'constructor total'))
         constructor['ppm'] = round(constructor['total_points'] / constructor['price'], 2) if constructor['price'] else 0

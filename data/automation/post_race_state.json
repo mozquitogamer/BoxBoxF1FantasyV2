@@ -36,6 +36,12 @@
       "source_sha256": "80f504a0b0a0f479103803d29ead26135f843ecb4a1a65180f5343b4a9602265",
       "completed_at": "2026-11-22T18:19:39.403199+00:00",
       "next_round": 24
+    },
+    "24": {
+      "race": "Qatar Grand Prix",
+      "source_sha256": "fae0302cadc798d08dba1e558210fdb05caa8147eb4ad9d2ade2545736d83666",
+      "completed_at": "2026-11-30T06:10:27.596588+00:00",
+      "next_round": 25
     }
   }
 }

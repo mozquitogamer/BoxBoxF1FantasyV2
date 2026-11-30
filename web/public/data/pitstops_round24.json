@@ -1,0 +1,261 @@
+{
+  "round": 24,
+  "by_constructor": {
+    "aston_martin": [
+      {
+        "lap": 8,
+        "stationary": 12.8,
+        "lane": 38.5,
+        "stationary_missing": false
+      },
+      {
+        "lap": 24,
+        "stationary": 51.6,
+        "lane": 79.0,
+        "stationary_missing": false
+      },
+      {
+        "lap": 18,
+        "stationary": 2.8,
+        "lane": 28.5,
+        "stationary_missing": false
+      }
+    ],
+    "audi": [
+      {
+        "lap": 9,
+        "stationary": 2.1,
+        "lane": 27.8,
+        "stationary_missing": false
+      },
+      {
+        "lap": 30,
+        "stationary": 5.0,
+        "lane": 30.8,
+        "stationary_missing": false
+      },
+      {
+        "lap": 10,
+        "stationary": 2.3,
+        "lane": 27.9,
+        "stationary_missing": false
+      },
+      {
+        "lap": 37,
+        "stationary": 2.9,
+        "lane": 28.0,
+        "stationary_missing": false
+      }
+    ],
+    "cadillac": [
+      {
+        "lap": 9,
+        "stationary": 4.5,
+        "lane": 30.4,
+        "stationary_missing": false
+      },
+      {
+        "lap": 30,
+        "stationary": 3.0,
+        "lane": 28.7,
+        "stationary_missing": false
+      },
+      {
+        "lap": 21,
+        "stationary": 3.2,
+        "lane": 29.5,
+        "stationary_missing": false
+      },
+      {
+        "lap": 45,
+        "stationary": 4.7,
+        "lane": 30.9,
+        "stationary_missing": false
+      }
+    ],
+    "mercedes": [
+      {
+        "lap": 11,
+        "stationary": 3.1,
+        "lane": 29.0,
+        "stationary_missing": false
+      },
+      {
+        "lap": 34,
+        "stationary": 10.3,
+        "lane": 35.9,
+        "stationary_missing": false
+      },
+      {
+        "lap": 11,
+        "stationary": 4.2,
+        "lane": 34.2,
+        "stationary_missing": false
+      },
+      {
+        "lap": 35,
+        "stationary": 2.3,
+        "lane": 27.9,
+        "stationary_missing": false
+      }
+    ],
+    "mclaren": [
+      {
+        "lap": 11,
+        "stationary": 2.5,
+        "lane": 28.3,
+        "stationary_missing": false
+      },
+      {
+        "lap": 33,
+        "stationary": 2.4,
+        "lane": 28.1,
+        "stationary_missing": false
+      },
+      {
+        "lap": 11,
+        "stationary": 2.9,
+        "lane": 28.3,
+        "stationary_missing": false
+      },
+      {
+        "lap": 38,
+        "stationary": 2.3,
+        "lane": 27.9,
+        "stationary_missing": false
+      }
+    ],
+    "red_bull": [
+      {
+        "lap": 11,
+        "stationary": 2.7,
+        "lane": 28.6,
+        "stationary_missing": false
+      },
+      {
+        "lap": 31,
+        "stationary": 2.5,
+        "lane": 28.3,
+        "stationary_missing": false
+      },
+      {
+        "lap": 11,
+        "stationary": 15.0,
+        "lane": 40.6,
+        "stationary_missing": false
+      },
+      {
+        "lap": 31,
+        "stationary": 5.5,
+        "lane": 31.2,
+        "stationary_missing": false
+      }
+    ],
+    "williams": [
+      {
+        "lap": 11,
+        "stationary": 2.8,
+        "lane": 28.5,
+        "stationary_missing": false
+      },
+      {
+        "lap": 31,
+        "stationary": 2.6,
+        "lane": 28.6,
+        "stationary_missing": false
+      },
+      {
+        "lap": 16,
+        "stationary": null,
+        "lane": 28.0,
+        "stationary_missing": true
+      },
+      {
+        "lap": 33,
+        "stationary": 13.8,
+        "lane": 39.7,
+        "stationary_missing": false
+      }
+    ],
+    "haas": [
+      {
+        "lap": 13,
+        "stationary": 3.1,
+        "lane": 28.6,
+        "stationary_missing": false
+      },
+      {
+        "lap": 31,
+        "stationary": 3.1,
+        "lane": 28.7,
+        "stationary_missing": false
+      }
+    ],
+    "alpine": [
+      {
+        "lap": 14,
+        "stationary": null,
+        "lane": 28.9,
+        "stationary_missing": true
+      },
+      {
+        "lap": 41,
+        "stationary": 3.5,
+        "lane": 29.4,
+        "stationary_missing": false
+      },
+      {
+        "lap": 27,
+        "stationary": 8.5,
+        "lane": 34.5,
+        "stationary_missing": false
+      },
+      {
+        "lap": 46,
+        "stationary": 2.6,
+        "lane": 28.6,
+        "stationary_missing": false
+      }
+    ],
+    "ferrari": [
+      {
+        "lap": 15,
+        "stationary": 12.3,
+        "lane": 38.1,
+        "stationary_missing": false
+      },
+      {
+        "lap": 30,
+        "stationary": 3.0,
+        "lane": 28.5,
+        "stationary_missing": false
+      },
+      {
+        "lap": 16,
+        "stationary": 2.3,
+        "lane": 28.3,
+        "stationary_missing": false
+      },
+      {
+        "lap": 37,
+        "stationary": 2.5,
+        "lane": 28.3,
+        "stationary_missing": false
+      }
+    ],
+    "racing_bulls": [
+      {
+        "lap": 16,
+        "stationary": 2.2,
+        "lane": 28.2,
+        "stationary_missing": false
+      },
+      {
+        "lap": 31,
+        "stationary": 3.0,
+        "lane": 28.6,
+        "stationary_missing": false
+      }
+    ]
+  }
+}

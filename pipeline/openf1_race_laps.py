@@ -19,7 +19,8 @@ def load_openf1_race_laps(year: int, round_num: int) -> pd.DataFrame | None:
     session, = read("sessions")
     calendar = json.loads((SEED_DIR / "races.json").read_bytes())["races"]
     race = next(row for row in calendar if row["round"] == round_num)
-    event_date = pd.Timestamp(session["date_start"]).tz_convert(session["gmt_offset"][:6]).date()
+    event_date = (pd.Timestamp(session["date_start"]).tz_convert("UTC")
+                  + pd.Timedelta(session["gmt_offset"])).date()
     if (session["year"] != year or session["session_name"] != "Race"
             or race["date"] != event_date.isoformat() or race.get("cancelled")):
         raise ValueError("OpenF1 session does not match the requested race")

@@ -1,0 +1,393 @@
+{
+  "year": 2026,
+  "round": 24,
+  "method": "openf1",
+  "sessions": {
+    "race": {
+      "session": "Race",
+      "event": "Lusail",
+      "year": 2026,
+      "round": 24,
+      "method": "openf1",
+      "session_key": 11428,
+      "total_overtakes": 226,
+      "include_pitstops": false,
+      "drivers": [
+        {
+          "driver": "NOR",
+          "driver_number": 1,
+          "overtakes": 19
+        },
+        {
+          "driver": "PIA",
+          "driver_number": 81,
+          "overtakes": 17
+        },
+        {
+          "driver": "ANT",
+          "driver_number": 12,
+          "overtakes": 16
+        },
+        {
+          "driver": "RUS",
+          "driver_number": 63,
+          "overtakes": 15
+        },
+        {
+          "driver": "SAI",
+          "driver_number": 55,
+          "overtakes": 12
+        },
+        {
+          "driver": "HAD",
+          "driver_number": 6,
+          "overtakes": 11
+        },
+        {
+          "driver": "HUL",
+          "driver_number": 27,
+          "overtakes": 11
+        },
+        {
+          "driver": "COL",
+          "driver_number": 43,
+          "overtakes": 10
+        },
+        {
+          "driver": "ALB",
+          "driver_number": 23,
+          "overtakes": 10
+        },
+        {
+          "driver": "ALO",
+          "driver_number": 14,
+          "overtakes": 10
+        },
+        {
+          "driver": "PER",
+          "driver_number": 11,
+          "overtakes": 10
+        },
+        {
+          "driver": "LIN",
+          "driver_number": 41,
+          "overtakes": 9
+        },
+        {
+          "driver": "CAM",
+          "driver_number": 51,
+          "overtakes": 9
+        },
+        {
+          "driver": "LEC",
+          "driver_number": 16,
+          "overtakes": 8
+        },
+        {
+          "driver": "HAM",
+          "driver_number": 44,
+          "overtakes": 8
+        },
+        {
+          "driver": "GAS",
+          "driver_number": 10,
+          "overtakes": 8
+        },
+        {
+          "driver": "BOR",
+          "driver_number": 5,
+          "overtakes": 8
+        },
+        {
+          "driver": "BOT",
+          "driver_number": 77,
+          "overtakes": 8
+        },
+        {
+          "driver": "VER",
+          "driver_number": 3,
+          "overtakes": 7
+        },
+        {
+          "driver": "LAW",
+          "driver_number": 30,
+          "overtakes": 7
+        },
+        {
+          "driver": "STR",
+          "driver_number": 18,
+          "overtakes": 7
+        },
+        {
+          "driver": "BEA",
+          "driver_number": 87,
+          "overtakes": 6
+        }
+      ]
+    }
+  },
+  "pitstops": {
+    "source": "openf1",
+    "session_key": 11428,
+    "total_stops": 41,
+    "stops_with_stationary": 39,
+    "stops_missing_stationary": 2,
+    "fastest_stop": {
+      "driver": "BOR",
+      "lap": 9,
+      "stop_duration": 2.1,
+      "lane_duration": 27.823
+    },
+    "by_driver": {
+      "STR": [
+        {
+          "lap": 8,
+          "stop_duration": 12.8,
+          "lane_duration": 38.503
+        },
+        {
+          "lap": 24,
+          "stop_duration": 51.6,
+          "lane_duration": 79.012
+        }
+      ],
+      "BOR": [
+        {
+          "lap": 9,
+          "stop_duration": 2.1,
+          "lane_duration": 27.823
+        },
+        {
+          "lap": 30,
+          "stop_duration": 5.0,
+          "lane_duration": 30.786
+        }
+      ],
+      "BOT": [
+        {
+          "lap": 9,
+          "stop_duration": 4.5,
+          "lane_duration": 30.441
+        },
+        {
+          "lap": 30,
+          "stop_duration": 3.0,
+          "lane_duration": 28.748
+        }
+      ],
+      "HUL": [
+        {
+          "lap": 10,
+          "stop_duration": 2.3,
+          "lane_duration": 27.917
+        },
+        {
+          "lap": 37,
+          "stop_duration": 2.9,
+          "lane_duration": 28.048
+        }
+      ],
+      "CAM": [
+        {
+          "lap": 10,
+          "stop_duration": 3.8,
+          "lane_duration": 29.996
+        },
+        {
+          "lap": 37,
+          "stop_duration": 5.4,
+          "lane_duration": 31.111
+        }
+      ],
+      "RUS": [
+        {
+          "lap": 11,
+          "stop_duration": 3.1,
+          "lane_duration": 28.955
+        },
+        {
+          "lap": 34,
+          "stop_duration": 10.3,
+          "lane_duration": 35.9
+        }
+      ],
+      "ANT": [
+        {
+          "lap": 11,
+          "stop_duration": 4.2,
+          "lane_duration": 34.214
+        },
+        {
+          "lap": 35,
+          "stop_duration": 2.3,
+          "lane_duration": 27.95
+        }
+      ],
+      "PIA": [
+        {
+          "lap": 11,
+          "stop_duration": 2.5,
+          "lane_duration": 28.301
+        },
+        {
+          "lap": 33,
+          "stop_duration": 2.4,
+          "lane_duration": 28.123
+        }
+      ],
+      "VER": [
+        {
+          "lap": 11,
+          "stop_duration": 2.7,
+          "lane_duration": 28.591
+        },
+        {
+          "lap": 31,
+          "stop_duration": 2.5,
+          "lane_duration": 28.29
+        }
+      ],
+      "NOR": [
+        {
+          "lap": 11,
+          "stop_duration": 2.9,
+          "lane_duration": 28.253
+        },
+        {
+          "lap": 38,
+          "stop_duration": 2.3,
+          "lane_duration": 27.881
+        }
+      ],
+      "HAD": [
+        {
+          "lap": 11,
+          "stop_duration": 15.0,
+          "lane_duration": 40.618
+        },
+        {
+          "lap": 31,
+          "stop_duration": 5.5,
+          "lane_duration": 31.182
+        }
+      ],
+      "SAI": [
+        {
+          "lap": 11,
+          "stop_duration": 2.8,
+          "lane_duration": 28.481
+        },
+        {
+          "lap": 31,
+          "stop_duration": 2.6,
+          "lane_duration": 28.551
+        }
+      ],
+      "BEA": [
+        {
+          "lap": 13,
+          "stop_duration": 3.1,
+          "lane_duration": 28.636
+        },
+        {
+          "lap": 31,
+          "stop_duration": 3.1,
+          "lane_duration": 28.653
+        }
+      ],
+      "GAS": [
+        {
+          "lap": 14,
+          "stop_duration": null,
+          "lane_duration": 28.851,
+          "stationary_missing": true
+        },
+        {
+          "lap": 41,
+          "stop_duration": 3.5,
+          "lane_duration": 29.379
+        }
+      ],
+      "LEC": [
+        {
+          "lap": 15,
+          "stop_duration": 12.3,
+          "lane_duration": 38.07
+        },
+        {
+          "lap": 30,
+          "stop_duration": 3.0,
+          "lane_duration": 28.497
+        }
+      ],
+      "HAM": [
+        {
+          "lap": 16,
+          "stop_duration": 2.3,
+          "lane_duration": 28.277
+        },
+        {
+          "lap": 37,
+          "stop_duration": 2.5,
+          "lane_duration": 28.287
+        }
+      ],
+      "LAW": [
+        {
+          "lap": 16,
+          "stop_duration": 2.2,
+          "lane_duration": 28.244
+        },
+        {
+          "lap": 31,
+          "stop_duration": 3.0,
+          "lane_duration": 28.645
+        }
+      ],
+      "ALB": [
+        {
+          "lap": 16,
+          "stop_duration": null,
+          "lane_duration": 28.046,
+          "stationary_missing": true
+        },
+        {
+          "lap": 33,
+          "stop_duration": 13.8,
+          "lane_duration": 39.662
+        }
+      ],
+      "ALO": [
+        {
+          "lap": 18,
+          "stop_duration": 2.8,
+          "lane_duration": 28.504
+        }
+      ],
+      "PER": [
+        {
+          "lap": 21,
+          "stop_duration": 3.2,
+          "lane_duration": 29.462
+        },
+        {
+          "lap": 45,
+          "stop_duration": 4.7,
+          "lane_duration": 30.949
+        }
+      ],
+      "COL": [
+        {
+          "lap": 27,
+          "stop_duration": 8.5,
+          "lane_duration": 34.522
+        },
+        {
+          "lap": 46,
+          "stop_duration": 2.6,
+          "lane_duration": 28.63
+        }
+      ]
+    }
+  }
+}
