@@ -58,6 +58,19 @@
       "due_at": "2026-11-28T16:05:00.099000+00:00",
       "manual": true,
       "completed_at": "2026-11-28T16:39:47.907456+00:00"
+    },
+    "2026:25:FP1": {
+      "key": "2026:25:FP1",
+      "round": 25,
+      "race": "Abu Dhabi Grand Prix",
+      "session": "FP1",
+      "session_key": 11429,
+      "phase": "post_fp",
+      "meeting_key": 1302,
+      "finished_at": "2026-12-04T10:30:00.095000+00:00",
+      "due_at": "2026-12-04T11:05:00.095000+00:00",
+      "manual": true,
+      "completed_at": "2026-12-04T11:37:43.742262+00:00"
     }
   }
 }

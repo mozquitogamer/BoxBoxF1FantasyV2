@@ -42,26 +42,87 @@
     },
     "next_round": 25,
     "early_thoughts": {
-      "schema_version": 1,
-      "manager": "v13",
-      "round": 25,
-      "race": "Abu Dhabi Grand Prix",
-      "phase": "pre_fp",
-      "status": "provisional",
-      "published_at": "2026-11-30T06:10:21.702492+00:00",
-      "source_generated_at": "2026-11-30T06:10:21.389414+00:00",
-      "selection_context_sha256": "40ee7835af813daaae96cdc82a1da4d2db92a520132f0d7ced316a30fe07f3ad",
-      "lock_deadline": "2026-12-05T14:00:00Z",
       "archive": "web/public/data/predictions_round25_pre_fp.json",
       "archive_sha256": "4c9de78a8b8f0c4b5bd9bf44ccde4406108340ae256b53434d91f4d50b3b68f5",
-      "previous_decision": "data/v13/decisions/round24_post_fp_revision2.json",
-      "previous_decision_sha256": "da8fe880d0c374ed8858e3bbda1cc8d553a823a86c84289291d12b43b4ae9fbf",
-      "price_snapshot_after_round": 24,
+      "captain": "VER",
+      "changes": {
+        "constructors_in": [],
+        "constructors_out": [],
+        "drivers_in": [
+          "CAM"
+        ],
+        "drivers_out": [
+          "ALO"
+        ]
+      },
+      "chip": null,
+      "chip_decision": {
+        "reason": "Only post-FP finals can play 3x.",
+        "result": "not_evaluated"
+      },
+      "constructors": [
+        "mercedes",
+        "red_bull"
+      ],
+      "downside_risk": 50.8,
       "drivers": [
         "ANT",
         "VER",
         "BOR",
         "CAM",
+        "PER"
+      ],
+      "lock_deadline": "2026-12-05T14:00:00Z",
+      "manager": "v13",
+      "phase": "pre_fp",
+      "points_basis": "net_after_transfers",
+      "policy": {
+        "negative_p5_weight": 0.75,
+        "policy_version": "horizon_budget_value_v2",
+        "price_gain_weight": 0.0,
+        "price_value_method": "horizon curve × price reliability × points realisation",
+        "risk_profile": "medium_tolerance",
+        "strategy": "budget_builder"
+      },
+      "previous_decision": "data/v13/decisions/round24_post_fp_revision2.json",
+      "previous_decision_sha256": "da8fe880d0c374ed8858e3bbda1cc8d553a823a86c84289291d12b43b4ae9fbf",
+      "price_snapshot_after_round": 24,
+      "projected_points": 246.8,
+      "projected_points_gross": 246.8,
+      "projected_price_gain": 1.4,
+      "published_at": "2026-11-30T06:10:21.702492+00:00",
+      "race": "Abu Dhabi Grand Prix",
+      "round": 25,
+      "schema_version": 1,
+      "second_boost": null,
+      "selection_context_sha256": "40ee7835af813daaae96cdc82a1da4d2db92a520132f0d7ced316a30fe07f3ad",
+      "source_generated_at": "2026-11-30T06:10:21.389414+00:00",
+      "status": "provisional",
+      "team_cost": 140.5,
+      "transfer_penalty": 0,
+      "transfers": 1
+    },
+    "post_fp_final": {
+      "schema_version": 1,
+      "manager": "v13",
+      "round": 25,
+      "race": "Abu Dhabi Grand Prix",
+      "phase": "post_fp",
+      "status": "frozen_before_lock",
+      "published_at": "2026-12-04T11:37:35.068370+00:00",
+      "source_generated_at": "2026-12-04T11:37:34.365289+00:00",
+      "selection_context_sha256": "5f0f294a8dc6e71cc2612d0a5df35d49efde0b98765fd5a6ddb94594f08422a2",
+      "lock_deadline": "2026-12-05T14:00:00Z",
+      "archive": "web/public/data/predictions_round25_post_fp.json",
+      "archive_sha256": "25f938fdef655226fd606c31b38fbc49051f3525a954fd220a486e7e64662557",
+      "previous_decision": "data/v13/decisions/round25_pre_fp.json",
+      "previous_decision_sha256": "be2877c60f3b4babcc55c04325b43059a48e924833375af9b03894a13284e9a3",
+      "price_snapshot_after_round": 24,
+      "drivers": [
+        "VER",
+        "ANT",
+        "CAM",
+        "BOR",
         "PER"
       ],
       "constructors": [
@@ -71,11 +132,11 @@
       "captain": "VER",
       "second_boost": null,
       "chip": null,
-      "projected_points": 246.8,
-      "projected_points_gross": 246.8,
+      "projected_points": 244.0,
+      "projected_points_gross": 244.0,
       "points_basis": "net_after_transfers",
-      "projected_price_gain": 1.4,
-      "downside_risk": 50.8,
+      "projected_price_gain": 1.8,
+      "downside_risk": 53.8,
       "team_cost": 140.5,
       "transfers": 1,
       "transfer_penalty": 0,
@@ -101,10 +162,9 @@
         "negative_p5_weight": 0.75,
         "price_value_method": "horizon curve × price reliability × points realisation"
       }
-    },
-    "post_fp_final": null
+    }
   },
-  "generated_at": "2026-11-30T06:10:21.703615+00:00",
+  "generated_at": "2026-12-04T11:37:35.070056+00:00",
   "labels": {
     "constructors": {
       "alpine": "Alpine",

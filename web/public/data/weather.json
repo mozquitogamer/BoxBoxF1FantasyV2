@@ -20,7 +20,7 @@
       "date": "2026-12-04",
       "temp_max": 28.1,
       "temp_min": 23.5,
-      "precip_probability_max": 90,
+      "precip_probability_max": 80,
       "precip_sum_mm": 0.7,
       "wind_max_kmh": 22.3,
       "weather_description": "Moderate drizzle",
@@ -333,10 +333,10 @@
       ]
     }
   ],
-  "last_updated": "2026-12-04T09:24:17Z",
-  "next_update": "2026-12-04T15:24:17Z",
+  "last_updated": "2026-12-04T11:37:21Z",
+  "next_update": "2026-12-04T17:37:21Z",
   "data_source": "Open-Meteo (open-meteo.com)",
-  "forecast_snapshot_id": "2026-12-04T09-24-17.970316Z",
-  "forecast_retrieved_at": "2026-12-04T09:24:17.970316+00:00",
-  "forecast_archive_path": "data/forecasts/weather/year2026/round25/2026-12-04T09-24-17.970316Z_open_meteo.json"
+  "forecast_snapshot_id": "2026-12-04T11-37-21.552155Z",
+  "forecast_retrieved_at": "2026-12-04T11:37:21.552155+00:00",
+  "forecast_archive_path": "data/forecasts/weather/year2026/round25/2026-12-04T11-37-21.552155Z_open_meteo.json"
 }
