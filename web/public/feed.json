@@ -84,6 +84,20 @@
       "date_modified": "2026-12-04T00:00:00+00:00"
     },
     {
+      "id": "https://boxboxf1fantasy.com/articles/",
+      "url": "https://boxboxf1fantasy.com/articles/",
+      "title": "F1 Fantasy Articles 2026",
+      "summary": "Race previews, recaps, F1 Fantasy strategy notes and longer-form BoxBoxF1Fantasy analysis.",
+      "date_modified": "2026-12-04T00:00:00+00:00"
+    },
+    {
+      "id": "https://boxboxf1fantasy.com/articles/2026-round25-fp2-fantasy-briefing/",
+      "url": "https://boxboxf1fantasy.com/articles/2026-round25-fp2-fantasy-briefing/",
+      "title": "Abu Dhabi Grand Prix FP2 Fantasy briefing: what the simulations say",
+      "summary": "Abu Dhabi Grand Prix: the FP2 picture Our post-FP2 simulation for round 25 is now live. These are average Fantasy points across the simulations , using the practice data available so far. Qualifying and the race have...",
+      "date_modified": "2026-12-04T00:00:00+00:00"
+    },
+    {
       "id": "https://boxboxf1fantasy.com/data/",
       "url": "https://boxboxf1fantasy.com/data/",
       "title": "BoxBoxF1Fantasy Public Data 2026",
@@ -103,13 +117,6 @@
       "title": "F1 Fantasy Prediction Accuracy 2026",
       "summary": "Public BoxBoxF1Fantasy track record across 22 completed rounds: driver points MAE 11.4, constructor points MAE 17.9, and 90% CI coverage 80%.",
       "date_modified": "2026-11-29T00:00:00+00:00"
-    },
-    {
-      "id": "https://boxboxf1fantasy.com/articles/",
-      "url": "https://boxboxf1fantasy.com/articles/",
-      "title": "F1 Fantasy Articles 2026",
-      "summary": "Race previews, recaps, F1 Fantasy strategy notes and longer-form BoxBoxF1Fantasy analysis.",
-      "date_modified": "2026-11-27T00:00:00+00:00"
     },
     {
       "id": "https://boxboxf1fantasy.com/articles/2026-round24-fp2-fantasy-briefing/",
@@ -347,13 +354,6 @@
       "url": "https://boxboxf1fantasy.com/tools/",
       "title": "Free F1 Fantasy Tools",
       "summary": "Free F1 Fantasy tools: a lineup optimizer, transfer planner, budget builder and points projections, all powered by machine-learning predictions.",
-      "date_modified": "2026-10-18T00:00:00+00:00"
-    },
-    {
-      "id": "https://boxboxf1fantasy.com/tools/f1-fantasy-deadline/",
-      "url": "https://boxboxf1fantasy.com/tools/f1-fantasy-deadline/",
-      "title": "F1 Fantasy Deadline 2026: Lock Times & Race Calendar",
-      "summary": "F1 Fantasy 2026 deadline tracker: see each race lock time, sprint-weekend lock rule, next deadline and the full season deadline table.",
       "date_modified": "2026-10-18T00:00:00+00:00"
     }
   ]

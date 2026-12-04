@@ -1,6 +1,23 @@
 {
   "articles": [
     {
+      "slug": "2026-round25-fp2-fantasy-briefing",
+      "title": "Abu Dhabi Grand Prix FP2 Fantasy briefing: what the simulations say",
+      "date": "2026-12-04",
+      "round": 25,
+      "tags": [
+        "analysis",
+        "FP2",
+        "predictions",
+        "fantasy"
+      ],
+      "content_html": "<h2>Abu Dhabi Grand Prix: the FP2 picture</h2>\n<p>\nOur post-FP2 simulation for round 25 is now live. These are <strong>average Fantasy points across the simulations</strong>, using the practice data available so far. Qualifying and the race have not happened; the numbers will change if new information arrives.\n</p>\n<h2>Leading drivers</h2>\n<ol>\n<li><strong>Max Verstappen</strong> — 37.4 expected points at £29.7m. The middle 90% of simulated outcomes runs from -3.8 to 56.8 points.</li>\n<li><strong>Kimi Antonelli</strong> — 29.8 expected points at £28.0m. The middle 90% of simulated outcomes runs from 2.3 to 50.4 points.</li>\n<li><strong>Oscar Piastri</strong> — 25.4 expected points at £23.1m. The middle 90% of simulated outcomes runs from -8.0 to 45.1 points.</li>\n</ol>\n<p>\nThe wide ranges show why a high average is only part of the decision: a strong result and a difficult weekend are both possible.\n</p>\n<h2>Constructor watch</h2>\n<ul>\n<li><strong>Mercedes</strong> — 64.8 expected points; middle 90% from 31.3 to 93.6.</li>\n<li><strong>Red Bull</strong> — 63.4 expected points; middle 90% from 20.8 to 93.8.</li>\n</ul>\n<h2>A lower-cost option</h2>\n<p>\n<strong>Gabriel Bortoleto</strong> has the highest expected points among drivers priced at or below the field's median price: 6.5 points at £7.6m. That makes them a useful budget comparison, although the projection alone does not account for the rest of your team's balance.\n</p>\n<h2>Before locking your team</h2>\n<p>\nUse this as an early shortlist. Compare the current prices and uncertainty ranges on the <a href=\"/\">Drivers and Constructors pages</a>, then revisit the predictions if FP3 or other weekend information changes the outlook. The <a href=\"/data/predictions_round25_post_fp2.json\">FP2 simulation snapshot</a> behind this article is preserved. These are model estimates, not guaranteed scores.\n</p>",
+      "sources": [
+        "/data/predictions_round25_post_fp2.json",
+        "/methodology/"
+      ]
+    },
+    {
       "slug": "2026-round24-fp2-fantasy-briefing",
       "title": "Qatar Grand Prix FP2 Fantasy briefing: what the simulations say",
       "date": "2026-11-27",
