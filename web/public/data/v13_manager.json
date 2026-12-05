@@ -109,14 +109,14 @@
       "race": "Abu Dhabi Grand Prix",
       "phase": "post_fp",
       "status": "corrected_before_lock",
-      "published_at": "2026-12-04T14:32:57.532456+00:00",
-      "source_generated_at": "2026-12-04T14:32:56.702788+00:00",
-      "selection_context_sha256": "0e0855d0b61bfb7df0c5842f407dd46b674d53755a5a4da32048c1a049da799d",
+      "published_at": "2026-12-05T12:03:12.243160+00:00",
+      "source_generated_at": "2026-12-05T12:03:11.495751+00:00",
+      "selection_context_sha256": "b5ea5aee3578a5594f23159e3efecb1f92f74f1902564b4bc49ed5f24c7739f9",
       "lock_deadline": "2026-12-05T14:00:00Z",
-      "archive": "web/public/data/predictions_round25_post_fp_refresh_a19a6abb7f8226bb.json",
-      "archive_sha256": "a19a6abb7f8226bb97146aa9b3b4b04566bc6f28b74f0ee5f11378902731fda7",
-      "previous_decision": "data/v13/decisions/round25_post_fp.json",
-      "previous_decision_sha256": "87001ea83d19cbb0755a314ca1cc1534432063f4c4816dd6c9fae80c42b03b13",
+      "archive": "web/public/data/predictions_round25_post_fp_refresh_436d7d8a0b8d122e.json",
+      "archive_sha256": "436d7d8a0b8d122edf5b03cb0efb73867414309dc865d544929545c97b2668b4",
+      "previous_decision": "data/v13/decisions/round25_post_fp_revision2.json",
+      "previous_decision_sha256": "003352a9dfac46aba2c818bee617bb54f27f4cf7a6bbeb8a23e615e2ae0eb77b",
       "price_snapshot_after_round": 24,
       "drivers": [
         "VER",
@@ -132,8 +132,8 @@
       "captain": "VER",
       "second_boost": null,
       "chip": null,
-      "projected_points": 242.1,
-      "projected_points_gross": 242.1,
+      "projected_points": 244.1,
+      "projected_points_gross": 244.1,
       "points_basis": "net_after_transfers",
       "projected_price_gain": 1.4,
       "downside_risk": 53.7,
@@ -162,13 +162,13 @@
         "negative_p5_weight": 0.75,
         "price_value_method": "horizon curve × price reliability × points realisation"
       },
-      "revision": 2,
-      "correction_reason": "Automatic live forecast refresh: 2026-12-04T14:32:56.702788+00:00 (a19a6abb7f8226bb; state 0e0855d0b61bfb7d).",
-      "supersedes": "data/v13/decisions/round25_post_fp.json",
-      "supersedes_sha256": "87001ea83d19cbb0755a314ca1cc1534432063f4c4816dd6c9fae80c42b03b13"
+      "revision": 3,
+      "correction_reason": "Automatic live forecast refresh: 2026-12-05T12:03:11.495751+00:00 (436d7d8a0b8d122e; state b5ea5aee3578a559).",
+      "supersedes": "data/v13/decisions/round25_post_fp_revision2.json",
+      "supersedes_sha256": "003352a9dfac46aba2c818bee617bb54f27f4cf7a6bbeb8a23e615e2ae0eb77b"
     }
   },
-  "generated_at": "2026-12-04T14:32:57.534451+00:00",
+  "generated_at": "2026-12-05T12:03:12.246476+00:00",
   "labels": {
     "constructors": {
       "alpine": "Alpine",
