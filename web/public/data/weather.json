@@ -44,11 +44,11 @@
     },
     {
       "date": "2026-12-06",
-      "temp_max": 27.8,
-      "temp_min": 17.5,
+      "temp_max": 28.0,
+      "temp_min": 17.7,
       "precip_probability_max": 0,
       "precip_sum_mm": 0.0,
-      "wind_max_kmh": 13.8,
+      "wind_max_kmh": 14.2,
       "weather_description": "Fog",
       "weather_category": "fog",
       "weather_icon": "\ud83c\udf2b\ufe0f",
@@ -284,7 +284,7 @@
       "rain_probability": 0,
       "rain_risk": "NONE",
       "avg_temp": 27.3,
-      "avg_wind": 13.0,
+      "avg_wind": 12.8,
       "total_precip_mm": 0.0,
       "weather_description": "Clear sky",
       "weather_category": "clear",
@@ -292,51 +292,51 @@
       "hourly": [
         {
           "hour": 13,
-          "temp": 27.7,
-          "humidity": 57,
+          "temp": 28.0,
+          "humidity": 53,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 12.6,
-          "windgusts": 26.6,
+          "windspeed": 12.4,
+          "windgusts": 25.9,
           "weather_code": 0
         },
         {
           "hour": 14,
           "temp": 27.7,
-          "humidity": 57,
+          "humidity": 53,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 12.9,
-          "windgusts": 27.4,
+          "windspeed": 14.2,
+          "windgusts": 28.8,
           "weather_code": 0
         },
         {
           "hour": 15,
-          "temp": 27.3,
-          "humidity": 58,
+          "temp": 27.2,
+          "humidity": 57,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 12.7,
-          "windgusts": 27.0,
+          "windspeed": 13.0,
+          "windgusts": 28.8,
           "weather_code": 0
         },
         {
           "hour": 16,
           "temp": 26.4,
-          "humidity": 65,
+          "humidity": 63,
           "precip_prob": 0,
           "precip_mm": 0.0,
-          "windspeed": 13.8,
-          "windgusts": 26.6,
+          "windspeed": 11.6,
+          "windgusts": 26.3,
           "weather_code": 0
         }
       ]
     }
   ],
-  "last_updated": "2026-12-06T04:56:08Z",
-  "next_update": "2026-12-06T10:56:08Z",
+  "last_updated": "2026-12-06T14:54:07Z",
+  "next_update": "2026-12-06T20:54:07Z",
   "data_source": "Open-Meteo (open-meteo.com)",
-  "forecast_snapshot_id": "2026-12-06T04-56-08.324412Z",
-  "forecast_retrieved_at": "2026-12-06T04:56:08.324412+00:00",
-  "forecast_archive_path": "data/forecasts/weather/year2026/round25/2026-12-06T04-56-08.324412Z_open_meteo.json"
+  "forecast_snapshot_id": "2026-12-06T14-54-07.468688Z",
+  "forecast_retrieved_at": "2026-12-06T14:54:07.468688+00:00",
+  "forecast_archive_path": "data/forecasts/weather/year2026/round25/2026-12-06T14-54-07.468688Z_open_meteo.json"
 }
