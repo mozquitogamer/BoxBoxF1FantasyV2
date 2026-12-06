@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "season": 2026,
+  "round": 25,
+  "phase": "post_quali",
+  "frozen_at": "2026-12-06T00:18:53.863213+00:00",
+  "archive_source": "web/public/data/predictions_round25_post_quali.json",
+  "archive_sha256": "fd751eb98d1a0be05b72b12effbc9d142b65ae33eb578fa369c38c7164d097db",
+  "archive_exported_at": "2026-12-06T00:18:53.856800+00:00",
+  "archive_generated_at": "2026-12-06T00:18:53.855523+00:00",
+  "reconstructed": false,
+  "model_identity": {
+    "quali_model_sha256_16": "a244eb79f89a6ad3",
+    "race_model_sha256_16": "70bc900383fca7ba",
+    "race_model_used": "race_model.json",
+    "race_model_algorithm": "xgboost"
+  },
+  "weather_snapshot": {
+    "snapshot_id": "2026-12-06T00-18-32.805287Z",
+    "retrieved_at": "2026-12-06T00:18:32.805287+00:00",
+    "archive_path": "data/forecasts/weather/year2026/round25/2026-12-06T00-18-32.805287Z_open_meteo.json"
+  }
+}

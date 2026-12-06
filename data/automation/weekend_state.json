@@ -97,6 +97,18 @@
       "due_at": "2026-12-05T12:05:00.116000+00:00",
       "manual": true,
       "completed_at": "2026-12-05T12:03:20.523811+00:00"
+    },
+    "2026:25:Qualifying": {
+      "key": "2026:25:Qualifying",
+      "round": 25,
+      "race": "Abu Dhabi Grand Prix",
+      "session": "Qualifying",
+      "session_key": 11432,
+      "phase": "post_quali",
+      "meeting_key": 1302,
+      "finished_at": "2026-12-05T15:07:00.086000+00:00",
+      "due_at": "2026-12-05T15:42:00.086000+00:00",
+      "completed_at": "2026-12-06T00:19:03.562552+00:00"
     }
   }
 }
