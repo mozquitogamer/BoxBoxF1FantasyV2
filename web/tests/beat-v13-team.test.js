@@ -206,3 +206,15 @@ test('public leaderboard reports confirmed and scored counts without private fie
         restoreEnv();
     }
 });
+
+test('linked entrant stays unscored until the public feed has points', () => {
+    const { publicEntryState } = require('../lib/beat-v13-entry');
+    const entry = {
+        status: 'confirmed', official_team_id: 'official-1', official_team_name: 'Exact Team', official_team_slot: 2,
+    };
+    const pending = publicEntryState(entry, 5778, { points: null, rank: 7 });
+    assert.equal(pending.scored, false);
+    assert.equal(pending.points, null);
+    assert.equal(pending.rank, null);
+    assert.equal(publicEntryState(entry, 5778, { points: 0 }).scored, true);
+});

@@ -117,17 +117,17 @@ function isMissingBeatEntryTable(error) {
 function publicEntryState(entry, v13Points = null, feedTeam = null) {
     const row = normalizeEntry(entry);
     const live = feedTeam || null;
-    const points = live ? Number(live.points) : null;
+    const points = live?.points == null ? null : Number(live.points);
     const hasPoints = Number.isFinite(points);
     return {
         authenticated: true,
         confirmed: row.confirmed,
         linked: row.linked,
-        scored: Boolean(live),
+        scored: hasPoints,
         official_team_name: row.official_team_name || null,
         team_slot: row.team_slot,
         points: hasPoints ? points : null,
-        rank: live?.rank || null,
+        rank: hasPoints ? live.rank || null : null,
         margin_vs_v13: hasPoints && Number.isFinite(Number(v13Points)) ? points - Number(v13Points) : null,
         last_linked_at: firstValue(row, ['official_team_linked_at', 'officialTeamLinkedAt', 'team_linked_at', 'teamLinkedAt', 'linked_at', 'linkedAt']) || null,
         last_synced_at: firstValue(row, ['last_synced_at', 'lastSyncedAt']) || null,
@@ -269,7 +269,6 @@ async function loadPublicTeamForEntry(entry) {
     if (!row.linked) return null;
     const result = await getPublicLeagueLeaderboard();
     return (result?.teams || []).find(team => String(team.id) === row.official_team_id && Number(team.slot) === row.team_slot)
-        || (result?.teams || []).find(team => String(team.name || '').trim().toLowerCase() === row.official_team_name.toLowerCase() && Number(team.slot) === row.team_slot)
         || null;
 }
 
