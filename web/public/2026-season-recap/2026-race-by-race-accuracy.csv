@@ -1,0 +1,24 @@
+round,race,status,driver_forecasts,constructor_forecasts,boxbox_drivers_mean_absolute_error,f1ft_drivers_mean_absolute_error,boxbox_constructors_mean_absolute_error,f1ft_constructors_mean_absolute_error
+1,Australian Grand Prix,no_verified_boxbox_prelock,,,,,,
+2,Chinese Grand Prix,no_verified_boxbox_prelock,,,,,,
+3,Japanese Grand Prix,no_verified_boxbox_prelock,,,,,,
+6,Miami Grand Prix,no_verified_boxbox_prelock,,,,,,
+7,Canadian Grand Prix,matched,22,11,13.31,13.20,24.08,12.55
+8,Monaco Grand Prix,matched,22,11,14.32,15.47,18.46,18.10
+9,Spanish Grand Prix,matched,22,11,11.79,12.47,15.21,14.18
+10,Austrian Grand Prix,matched,22,11,7.67,7.67,11.03,10.65
+11,British Grand Prix,matched,22,11,11.86,16.65,18.81,24.66
+12,Belgian Grand Prix,matched,22,11,8.99,6.96,11.53,9.36
+13,Hungarian Grand Prix,matched,22,11,10.51,8.55,20.96,15.23
+14,Dutch Grand Prix,matched,22,11,10.18,8.37,15.19,9.53
+15,Italian Grand Prix,matched,22,11,13.62,11.35,25.34,19.93
+16,Spanish Grand Prix (Madrid),matched,22,11,8.49,8.64,15.49,14.64
+17,Azerbaijan Grand Prix,matched,22,11,13.71,12.58,21.56,20.38
+18,Bahrain Grand Prix in Malaysia,matched,22,11,11.58,11.37,21.61,16.35
+19,Singapore Grand Prix,matched,22,11,13.82,13.49,19.05,17.16
+20,United States Grand Prix,matched,22,11,8.15,7.40,11.96,10.90
+21,Mexican Grand Prix,matched,22,11,10.82,11.25,15.47,14.61
+22,Brazilian Grand Prix,matched,22,11,8.81,6.52,14.68,10.06
+23,Las Vegas Grand Prix,matched,22,11,16.48,15.73,21.32,18.52
+24,Qatar Grand Prix,matched,22,11,8.14,5.74,12.48,9.93
+25,Abu Dhabi Grand Prix,matched,22,11,7.98,8.41,14.17,14.59
