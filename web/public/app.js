@@ -54,15 +54,15 @@ const RACE_FLAGS = {
 // the sprint race, not sprint qualifying). Sprint rounds: 2, 6, 7, 11, 14, 19.
 const LOCK_DEADLINES = [
     { round: 1,  race: 'Australian Grand Prix',      lock: '2026-03-07T05:00:00Z', sprint: false },
-    { round: 2,  race: 'Chinese Grand Prix',          lock: '2026-03-13T07:30:00Z', sprint: true  },
+    { round: 2,  race: 'Chinese Grand Prix',          lock: '2026-03-14T03:00:00Z', sprint: true  },
     { round: 3,  race: 'Japanese Grand Prix',          lock: '2026-03-28T06:00:00Z', sprint: false },
     { round: 4,  race: 'Bahrain Grand Prix',           lock: '2026-04-11T15:00:00Z', sprint: false, cancelled: true },
     { round: 5,  race: 'Saudi Arabian Grand Prix',     lock: '2026-04-18T17:00:00Z', sprint: false, cancelled: true },
-    { round: 6,  race: 'Miami Grand Prix',             lock: '2026-05-01T21:30:00Z', sprint: true  },
+    { round: 6,  race: 'Miami Grand Prix',             lock: '2026-05-02T16:00:00Z', sprint: true  },
     { round: 7,  race: 'Canadian Grand Prix',          lock: '2026-05-23T16:00:00Z', sprint: true  },
     { round: 8,  race: 'Monaco Grand Prix',            lock: '2026-06-06T14:00:00Z', sprint: false },
-    { round: 9,  race: 'Spanish Grand Prix',           lock: '2026-06-13T13:00:00Z', sprint: false },
-    { round: 10, race: 'Austrian Grand Prix',          lock: '2026-06-26T14:30:00Z', sprint: false },
+    { round: 9,  race: 'Spanish Grand Prix',           lock: '2026-06-13T14:00:00Z', sprint: false },
+    { round: 10, race: 'Austrian Grand Prix',          lock: '2026-06-27T14:00:00Z', sprint: false },
     { round: 11, race: 'British Grand Prix',           lock: '2026-07-04T11:00:00Z', sprint: true  },  // sprint race start (13:00 CEST)
     { round: 12, race: 'Belgian Grand Prix',           lock: '2026-07-18T14:00:00Z', sprint: false },
     { round: 13, race: 'Hungarian Grand Prix',         lock: '2026-07-25T14:00:00Z', sprint: false },
@@ -71,7 +71,7 @@ const LOCK_DEADLINES = [
     { round: 16, race: 'Spanish Grand Prix (Madrid)',   lock: '2026-09-12T14:00:00Z', sprint: false },
     { round: 17, race: 'Azerbaijan Grand Prix',        lock: '2026-09-25T12:00:00Z', sprint: false },
     { round: 18, race: 'Bahrain Grand Prix in Malaysia', lock: '2026-10-03T08:00:00Z', sprint: false },
-    { round: 19, race: 'Singapore Grand Prix',         lock: '2026-10-10T13:00:00Z', sprint: true  },
+    { round: 19, race: 'Singapore Grand Prix',         lock: '2026-10-10T09:00:00Z', sprint: true  },
     { round: 20, race: 'United States Grand Prix',     lock: '2026-10-24T21:00:00Z', sprint: false },
     { round: 21, race: 'Mexican Grand Prix',           lock: '2026-10-31T21:00:00Z', sprint: false },
     { round: 22, race: 'Brazilian Grand Prix',         lock: '2026-11-07T18:00:00Z', sprint: false },
@@ -669,7 +669,7 @@ function v13RoundHistory(round, isLatest) {
             </div>
             ${round.provenance === 'live' ? `<div class="v13-live-round-note"><strong>Official result:</strong> ${Number(round.actual_points || 0).toFixed(0)} points${Number(round.score_delta_vs_projection || 0) >= 0 ? ` · ${Number(round.score_delta_vs_projection).toFixed(1)} above forecast` : ` · ${Number(Math.abs(round.score_delta_vs_projection || 0)).toFixed(1)} below forecast`}</div>` : ''}
             <div class="v13-audit-line">
-                <span>Budget after: <strong>$${Number(round.budget_after).toFixed(1)}M</strong></span>
+                <span>${round.budget_price_basis === 'last_published' ? 'Budget at last published prices' : 'Budget after'}: <strong>$${Number(round.budget_after).toFixed(1)}M</strong></span>
                 <span>Next-round transfers: <strong>${Number(round.free_transfers_next)}</strong></span>
                 <span title="${v13Escape(final.archive_sha256)}">Forecast proof: <strong>${v13Escape(String(final.archive_sha256 || '').slice(0, 10))}</strong></span>
             </div>
@@ -844,6 +844,9 @@ function renderV13() {
     const replay = v13Data.research_replay;
     const current = v13Data.current_state;
     const competition = v13Data.competition;
+    const hasUpcomingDecision = current.next_round != null && !completedSeasonFinale(seasonSummary);
+    const showDecisionSnapshots = current.next_round != null
+        && (hasUpcomingDecision || current.early_thoughts || current.post_fp_final);
     const registrationOpen = Date.now() < Date.parse(competition.registration_deadline_at || '2026-11-21T04:00:00Z');
     const rounds = replay.rounds || [];
     const liveRounds = Array.isArray(v13Data.live_history) ? v13Data.live_history : [];
@@ -907,19 +910,19 @@ function renderV13() {
             <div id="v13DashboardBody" aria-live="polite"><div class="v13-dashboard-loading"><span></span><p>Loading the registered competition standings&hellip;</p></div></div>
         </section>
 
-        <section class="v13-section">
+        ${showDecisionSnapshots ? `<section class="v13-section">
             <div class="v13-section-heading">
-                <div><span>Next decision</span><h2>Round ${current.next_round}: Early thoughts → Post-FP final</h2></div>
-                <em>Both snapshots will stay visible</em>
+                <div><span>${hasUpcomingDecision ? 'Next decision' : 'Saved decisions'}</span><h2>Round ${current.next_round}: Early thoughts → Post-FP final</h2></div>
+                ${hasUpcomingDecision ? '<em>Both snapshots will stay visible</em>' : ''}
             </div>
             <div class="v13-round-snapshots current">
-                ${v13SnapshotCard('Early thoughts', current.early_thoughts, 'Publishes from the pre-FP simulation before the race weekend.')}
-                ${v13SnapshotCard('Post-FP final', current.post_fp_final, 'Free-practice evidence will freeze V13\'s official team before lock.')}
+                ${hasUpcomingDecision || current.early_thoughts ? v13SnapshotCard('Early thoughts', current.early_thoughts, 'Publishes from the pre-FP simulation before the race weekend.') : ''}
+                ${hasUpcomingDecision || current.post_fp_final ? v13SnapshotCard('Post-FP final', current.post_fp_final, 'Free-practice evidence will freeze V13\'s official team before lock.') : ''}
             </div>
-        </section>
+        </section>` : ''}
 
         <section class="v13-section v13-state-section">
-            <div class="v13-section-heading"><div><span>Manager state</span><h2>Held team entering R${current.next_round}</h2></div><em>After R${current.as_of_round} · before provisional transfers</em></div>
+            <div class="v13-section-heading"><div><span>Manager state</span><h2>${hasUpcomingDecision ? `Held team entering R${current.next_round}` : `Held team after R${current.as_of_round}`}</h2></div>${hasUpcomingDecision ? `<em>After R${current.as_of_round} · before provisional transfers</em>` : ''}</div>
             <div class="v13-state-grid">
                 <div class="v13-owned-team">
                     <h3>Drivers</h3><div class="v13-asset-row">${v13Pills(current.drivers, 'driver')}</div>
@@ -1081,10 +1084,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (e) {}
 
     // Phase 2: Render Drivers tab immediately
+    const finale = completedSeasonFinale(seasonSummary);
+    renderSeasonWrapUp(finale);
     showPriceAssumptionBanner();
-    renderHero();
+    renderHero(Boolean(finale));
     showLatestArticle();
-    renderWeather();
+    renderWeather(Boolean(finale));
     renderDrivers();
     document.getElementById('driverLiveRegion')?.classList.remove('is-hydrating');
 
@@ -1468,6 +1473,27 @@ async function loadSeasonData() {
         const resp = await fetch(cacheBust('data/season_summary.json'));
         seasonSummary = await resp.json();
     } catch(e) { /* no season data yet */ }
+}
+
+function completedSeasonFinale(summary, now = new Date()) {
+    // The export lists rounds in calendar order and omits cancelled races.
+    const rounds = summary?.rounds?.filter(round => !round.cancelled) || [];
+    const finale = rounds[rounds.length - 1];
+    if (!finale) return null;
+    const finaleDayStart = Date.parse(`${finale.date}T00:00:00Z`);
+    const finaleDayEnded = now.getTime() >= finaleDayStart + 86_400_000;
+    return finale.has_actual || finale.has_post_race || finaleDayEnded ? finale : null;
+}
+
+function renderSeasonWrapUp(finale) {
+    if (!finale) return;
+    const banner = document.getElementById('seasonWrapUp');
+    if (!banner) return;
+    document.getElementById('seasonWrapUpTitle').textContent = `The ${seasonSummary.season} season is complete`;
+    document.getElementById('seasonWrapUpBody').textContent = finale.has_actual
+        ? 'Thanks for following BoxBox this season. The race results, saved predictions and accuracy record are available to revisit throughout the off-season.'
+        : 'Thanks for following BoxBox this season. You can revisit the saved predictions and accuracy record while the finale results are being processed.';
+    banner.classList.remove('hidden');
 }
 
 async function loadFPAnalysis() {
@@ -2125,7 +2151,7 @@ function updateSortIndicators() {
 }
 
 // -- Hero Section --
-function renderHero() {
+function renderHero(seasonComplete = false) {
     if (!data || !data.drivers) return;
     const hero = document.getElementById('heroSection');
     if (!hero) return;
@@ -2171,7 +2197,7 @@ function renderHero() {
                 <div class="hero-flag">${flag}</div>
                 <div>
                     <h2 class="hero-title">${data.race}</h2>
-                    <p class="hero-subtitle">Round ${data.round} \u00b7 ${data.season}${data.is_sprint_weekend ? ' \u00b7 Sprint Weekend' : ''} \u00b7 ML-Powered Predictions</p>
+                    <p class="hero-subtitle">Round ${data.round} \u00b7 ${data.season}${data.is_sprint_weekend ? ' \u00b7 Sprint Weekend' : ''} \u00b7 ${seasonComplete ? 'Saved fantasy forecast' : 'ML-Powered Predictions'}</p>
                 </div>
             </div>
             <div class="hero-picks">
@@ -2200,10 +2226,10 @@ function heroCard(label, driver, type) {
 }
 
 // -- Weather Widget --
-function renderWeather() {
+function renderWeather(seasonComplete = false) {
     const el = document.getElementById('weatherSection');
     if (!el) return;
-    if (!weatherData || !weatherData.sessions) {
+    if (seasonComplete || !weatherData?.sessions) {
         el.innerHTML = '';
         el.hidden = true;
         return;
@@ -3784,6 +3810,7 @@ function predictPriceChange(item, predictedPts) {
 }
 
 function currentRacesRemaining() {
+    if (completedSeasonFinale(seasonSummary)) return 0;
     const calibrated = Number(budgetValueData?.current_races_remaining);
     if (Number.isFinite(calibrated) && calibrated >= 0) return calibrated;
     if (data?.round) {
@@ -6952,6 +6979,12 @@ function scoreTeam(drivers, constructors, driverScores, conScores) {
 }
 
 async function runMultiWeekPlanner() {
+    if (completedSeasonFinale(seasonSummary)) {
+        const results = document.getElementById('mwResults');
+        results.innerHTML = '<p>The season is complete. There are no remaining rounds to plan for.</p>';
+        results.classList.remove('hidden');
+        return;
+    }
     await loadMultiWeekData();
 
     if (!data || !seasonSummary || !trackData) {

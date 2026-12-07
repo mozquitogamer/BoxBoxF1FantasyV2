@@ -5895,6 +5895,7 @@ def assemble_race_page(
             print(f"  - round {rn}: no usable predictions, skipped")
             return None
         actual = load_json(DATA / f"actual_round{rn}.json") if round_info.get("has_actual") else None
+        is_current = is_current and not actual
         status = "current" if is_current else "result" if actual else "archive"
         slug, page = render_race_page(pred, is_current, weather if is_current else None, actual)
         race_name = pred.get("race", round_info["name"])

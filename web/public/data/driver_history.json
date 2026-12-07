@@ -134,6 +134,12 @@
           "circuit_id": "losail",
           "points": 22.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 65.0,
+          "is_dnf": false
         }
       ]
     },
@@ -269,6 +275,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 30.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 22.0,
           "is_dnf": false
         }
       ]
@@ -406,6 +418,12 @@
           "circuit_id": "losail",
           "points": 47.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 29.0,
+          "is_dnf": false
         }
       ]
     },
@@ -541,6 +559,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 14.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 11.0,
           "is_dnf": false
         }
       ]
@@ -678,6 +702,12 @@
           "circuit_id": "losail",
           "points": 15.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 19.0,
+          "is_dnf": false
         }
       ]
     },
@@ -813,6 +843,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 20.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 21.0,
           "is_dnf": false
         }
       ]
@@ -950,6 +986,12 @@
           "circuit_id": "losail",
           "points": 0.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 11.0,
+          "is_dnf": false
         }
       ]
     },
@@ -1085,6 +1127,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": -12.0,
+          "is_dnf": true
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": -18.0,
           "is_dnf": true
         }
       ]
@@ -1222,6 +1270,12 @@
           "circuit_id": "losail",
           "points": 8.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": -13.0,
+          "is_dnf": true
         }
       ]
     },
@@ -1357,6 +1411,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 0.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 7.0,
           "is_dnf": false
         }
       ]
@@ -1606,6 +1666,12 @@
           "circuit_id": "losail",
           "points": 4.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 6.0,
+          "is_dnf": false
         }
       ]
     },
@@ -1740,6 +1806,12 @@
         {
           "round": 24,
           "circuit_id": "losail",
+          "points": 4.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
           "points": 4.0,
           "is_dnf": false
         }
@@ -1878,6 +1950,12 @@
           "circuit_id": "losail",
           "points": 4.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 8.0,
+          "is_dnf": false
         }
       ]
     },
@@ -2012,6 +2090,12 @@
         {
           "round": 24,
           "circuit_id": "losail",
+          "points": 6.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
           "points": 6.0,
           "is_dnf": false
         }
@@ -2150,6 +2234,12 @@
           "circuit_id": "losail",
           "points": 7.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 6.0,
+          "is_dnf": false
         }
       ]
     },
@@ -2267,6 +2357,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 14.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 8.0,
           "is_dnf": false
         }
       ]
@@ -2404,6 +2500,12 @@
           "circuit_id": "losail",
           "points": -16.0,
           "is_dnf": true
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 9.0,
+          "is_dnf": false
         }
       ]
     },
@@ -2539,6 +2641,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 36.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 28.0,
           "is_dnf": false
         }
       ]
@@ -2676,6 +2784,12 @@
           "circuit_id": "losail",
           "points": 5.0,
           "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": -18.0,
+          "is_dnf": true
         }
       ]
     },
@@ -2811,6 +2925,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 6.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 4.0,
           "is_dnf": false
         }
       ]
@@ -2948,6 +3068,12 @@
           "circuit_id": "losail",
           "points": -19.0,
           "is_dnf": true
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 7.0,
+          "is_dnf": false
         }
       ]
     },
@@ -3001,6 +3127,12 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 6.0,
+          "is_dnf": false
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 10.0,
           "is_dnf": false
         }
       ]
@@ -3118,6 +3250,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 92.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 71.0
         }
       ]
     },
@@ -3232,6 +3369,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 44.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 50.0
         }
       ]
     },
@@ -3346,6 +3488,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 51.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 78.0
         }
       ]
     },
@@ -3460,6 +3607,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 19.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 8.0
         }
       ]
     },
@@ -3574,6 +3726,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 9.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 24.0
         }
       ]
     },
@@ -3688,6 +3845,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 9.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 23.0
         }
       ]
     },
@@ -3802,6 +3964,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 12.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 36.0
         }
       ]
     },
@@ -3916,6 +4083,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 61.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 69.0
         }
       ]
     },
@@ -4030,6 +4202,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 27.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": -4.0
         }
       ]
     },
@@ -4144,6 +4321,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": 13.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": -11.0
         }
       ]
     },
@@ -4258,6 +4440,11 @@
           "round": 24,
           "circuit_id": "losail",
           "points": -34.0
+        },
+        {
+          "round": 25,
+          "circuit_id": "yas_marina",
+          "points": 20.0
         }
       ]
     }

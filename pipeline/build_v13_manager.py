@@ -528,9 +528,18 @@ def _price_after_round(round_num: int) -> dict[str, Any]:
     # again as cash when replaying the next round's transfers.
     data = _load_json(SEED_DIR / "fantasy_prices.json")
     snapshot = data.get("price_history", {}).get(str(round_num))
+    price_basis = "closing"
+    if snapshot is None and _next_scheduled_round(round_num) is None:
+        # The game can end without repricing the field. Value the held team
+        # using the published prices at the finale, without inventing a close.
+        previous_round = int(data.get("price_after_round", 0))
+        if _next_scheduled_round(previous_round) == round_num:
+            snapshot = data.get("price_history", {}).get(str(previous_round))
+            price_basis = "last_published"
     if snapshot is None:
         raise ValueError(f"Missing closing price snapshot for V13 R{round_num}")
     return {
+        "price_basis": price_basis,
         "drivers": {
             **snapshot["drivers"],
             **snapshot.get("driver_asset_prices", {}),
@@ -645,6 +654,7 @@ def _live_rounds_and_state(
                 ),
                 "cumulative_points": round(cumulative, 1),
                 "budget_after": budget_after,
+                "budget_price_basis": prices["price_basis"],
                 "free_transfers_next": free_next,
                 "actual_captain": actual_captain,
                 "actual_second_boost": actual_second,

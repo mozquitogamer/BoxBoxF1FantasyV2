@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-06T00:18:53.879409+00:00",
+  "generated_at": "2026-12-07T06:58:57.783845+00:00",
   "rounds": [
     {
       "round": 1,
@@ -206,8 +206,8 @@
       "circuit": "Yas Marina",
       "date": "2026-12-06",
       "has_predictions": true,
-      "has_post_race": false,
-      "has_actual": false
+      "has_post_race": true,
+      "has_actual": true
     }
   ],
   "driver_prices": {

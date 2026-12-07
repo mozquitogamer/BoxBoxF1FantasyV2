@@ -1,0 +1,1280 @@
+{
+  "race": "Abu Dhabi Grand Prix",
+  "round": 25,
+  "season": 2026,
+  "type": "post_race_analysis",
+  "is_sprint_weekend": false,
+  "results": [
+    {
+      "driver_id": "VER",
+      "constructor_id": "red_bull",
+      "grid": 4,
+      "classified_position": 1,
+      "finish_position": 1,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 25.0,
+      "positions_gained": 3
+    },
+    {
+      "driver_id": "PIA",
+      "constructor_id": "mclaren",
+      "grid": 5,
+      "classified_position": 2,
+      "finish_position": 2,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 18.0,
+      "positions_gained": 3
+    },
+    {
+      "driver_id": "ANT",
+      "constructor_id": "mercedes",
+      "grid": 2,
+      "classified_position": 3,
+      "finish_position": 3,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 15.0,
+      "positions_gained": -1
+    },
+    {
+      "driver_id": "RUS",
+      "constructor_id": "mercedes",
+      "grid": 3,
+      "classified_position": 4,
+      "finish_position": 4,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 12.0,
+      "positions_gained": -1
+    },
+    {
+      "driver_id": "NOR",
+      "constructor_id": "mclaren",
+      "grid": 7,
+      "classified_position": 5,
+      "finish_position": 5,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 10.0,
+      "positions_gained": 2
+    },
+    {
+      "driver_id": "HAM",
+      "constructor_id": "ferrari",
+      "grid": 6,
+      "classified_position": 6,
+      "finish_position": 6,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 8.0,
+      "positions_gained": 0
+    },
+    {
+      "driver_id": "LEC",
+      "constructor_id": "ferrari",
+      "grid": 8,
+      "classified_position": 7,
+      "finish_position": 7,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 6.0,
+      "positions_gained": 1
+    },
+    {
+      "driver_id": "HAD",
+      "constructor_id": "red_bull",
+      "grid": 1,
+      "classified_position": 8,
+      "finish_position": 8,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 4.0,
+      "positions_gained": -7
+    },
+    {
+      "driver_id": "GAS",
+      "constructor_id": "alpine",
+      "grid": 11,
+      "classified_position": 9,
+      "finish_position": 9,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 2.0,
+      "positions_gained": 2
+    },
+    {
+      "driver_id": "BEA",
+      "constructor_id": "haas",
+      "grid": 14,
+      "classified_position": 10,
+      "finish_position": 10,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 1.0,
+      "positions_gained": 4
+    },
+    {
+      "driver_id": "COL",
+      "constructor_id": "alpine",
+      "grid": 13,
+      "classified_position": 11,
+      "finish_position": 11,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 2
+    },
+    {
+      "driver_id": "HUL",
+      "constructor_id": "audi",
+      "grid": 12,
+      "classified_position": 12,
+      "finish_position": 12,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 0
+    },
+    {
+      "driver_id": "LAW",
+      "constructor_id": "rb",
+      "grid": 10,
+      "classified_position": 13,
+      "finish_position": 13,
+      "status": "Finished",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": -3
+    },
+    {
+      "driver_id": "SAI",
+      "constructor_id": "williams",
+      "grid": 15,
+      "classified_position": 14,
+      "finish_position": 14,
+      "status": "Lapped",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 1
+    },
+    {
+      "driver_id": "CAM",
+      "constructor_id": "haas",
+      "grid": 18,
+      "classified_position": 15,
+      "finish_position": 15,
+      "status": "Lapped",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 3
+    },
+    {
+      "driver_id": "ALO",
+      "constructor_id": "aston_martin",
+      "grid": 19,
+      "classified_position": 16,
+      "finish_position": 16,
+      "status": "Lapped",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 3
+    },
+    {
+      "driver_id": "ALB",
+      "constructor_id": "williams",
+      "grid": 17,
+      "classified_position": 17,
+      "finish_position": 17,
+      "status": "Lapped",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 0
+    },
+    {
+      "driver_id": "STR",
+      "constructor_id": "aston_martin",
+      "grid": 20,
+      "classified_position": 18,
+      "finish_position": 18,
+      "status": "Lapped",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 2
+    },
+    {
+      "driver_id": "PER",
+      "constructor_id": "cadillac",
+      "grid": 22,
+      "classified_position": 19,
+      "finish_position": 19,
+      "status": "Lapped",
+      "is_classified": true,
+      "is_finished": true,
+      "points": 0.0,
+      "positions_gained": 3
+    },
+    {
+      "driver_id": "BOR",
+      "constructor_id": "audi",
+      "grid": 16,
+      "classified_position": 20,
+      "finish_position": null,
+      "status": "Retired",
+      "is_classified": false,
+      "is_finished": false,
+      "points": 0.0,
+      "positions_gained": 0
+    },
+    {
+      "driver_id": "BOT",
+      "constructor_id": "cadillac",
+      "grid": 21,
+      "classified_position": 21,
+      "finish_position": null,
+      "status": "Retired",
+      "is_classified": false,
+      "is_finished": false,
+      "points": 0.0,
+      "positions_gained": 0
+    },
+    {
+      "driver_id": "LIN",
+      "constructor_id": "rb",
+      "grid": 9,
+      "classified_position": 22,
+      "finish_position": null,
+      "status": "Retired",
+      "is_classified": false,
+      "is_finished": false,
+      "points": 0.0,
+      "positions_gained": 0
+    }
+  ],
+  "pitstops": {
+    "by_driver": {
+      "VER": [
+        {
+          "lap": 14,
+          "stop_number": 1,
+          "duration": 21.464
+        },
+        {
+          "lap": 34,
+          "stop_number": 2,
+          "duration": 21.884
+        }
+      ],
+      "COL": [
+        {
+          "lap": 14,
+          "stop_number": 1,
+          "duration": 22.062
+        },
+        {
+          "lap": 34,
+          "stop_number": 2,
+          "duration": 22.3
+        }
+      ],
+      "ANT": [
+        {
+          "lap": 15,
+          "stop_number": 1,
+          "duration": 22.886
+        },
+        {
+          "lap": 31,
+          "stop_number": 2,
+          "duration": 21.266
+        }
+      ],
+      "HAD": [
+        {
+          "lap": 15,
+          "stop_number": 1,
+          "duration": 22.132
+        },
+        {
+          "lap": 35,
+          "stop_number": 2,
+          "duration": 21.968
+        }
+      ],
+      "BOR": [
+        {
+          "lap": 15,
+          "stop_number": 1,
+          "duration": 22.202
+        },
+        {
+          "lap": 30,
+          "stop_number": 2,
+          "duration": 22.708
+        }
+      ],
+      "ALB": [
+        {
+          "lap": 15,
+          "stop_number": 1,
+          "duration": 20.983
+        },
+        {
+          "lap": 42,
+          "stop_number": 2,
+          "duration": 28.18
+        }
+      ],
+      "ALO": [
+        {
+          "lap": 15,
+          "stop_number": 1,
+          "duration": 21.635
+        },
+        {
+          "lap": 37,
+          "stop_number": 2,
+          "duration": 21.439
+        }
+      ],
+      "HAM": [
+        {
+          "lap": 16,
+          "stop_number": 1,
+          "duration": 21.397
+        },
+        {
+          "lap": 36,
+          "stop_number": 2,
+          "duration": 21.609
+        }
+      ],
+      "GAS": [
+        {
+          "lap": 16,
+          "stop_number": 1,
+          "duration": 27.97
+        }
+      ],
+      "PER": [
+        {
+          "lap": 16,
+          "stop_number": 1,
+          "duration": 22.293
+        },
+        {
+          "lap": 37,
+          "stop_number": 2,
+          "duration": 22.064
+        }
+      ],
+      "SAI": [
+        {
+          "lap": 18,
+          "stop_number": 1,
+          "duration": 23.798
+        },
+        {
+          "lap": 34,
+          "stop_number": 2,
+          "duration": 21.388
+        }
+      ],
+      "RUS": [
+        {
+          "lap": 19,
+          "stop_number": 1,
+          "duration": 21.135
+        },
+        {
+          "lap": 32,
+          "stop_number": 2,
+          "duration": 22.422
+        }
+      ],
+      "HUL": [
+        {
+          "lap": 20,
+          "stop_number": 1,
+          "duration": 21.613
+        },
+        {
+          "lap": 38,
+          "stop_number": 2,
+          "duration": 21.664
+        }
+      ],
+      "LEC": [
+        {
+          "lap": 21,
+          "stop_number": 1,
+          "duration": 21.967
+        },
+        {
+          "lap": 38,
+          "stop_number": 2,
+          "duration": 21.351
+        }
+      ],
+      "BEA": [
+        {
+          "lap": 21,
+          "stop_number": 1,
+          "duration": 23.306
+        },
+        {
+          "lap": 38,
+          "stop_number": 2,
+          "duration": 22.05
+        }
+      ],
+      "LAW": [
+        {
+          "lap": 22,
+          "stop_number": 1,
+          "duration": 21.625
+        }
+      ],
+      "STR": [
+        {
+          "lap": 23,
+          "stop_number": 1,
+          "duration": 27.294
+        },
+        {
+          "lap": 36,
+          "stop_number": 2,
+          "duration": 24.778
+        }
+      ],
+      "CAM": [
+        {
+          "lap": 24,
+          "stop_number": 1,
+          "duration": 22.316
+        },
+        {
+          "lap": 41,
+          "stop_number": 2,
+          "duration": 22.045
+        }
+      ],
+      "NOR": [
+        {
+          "lap": 31,
+          "stop_number": 1,
+          "duration": 21.162
+        }
+      ],
+      "PIA": [
+        {
+          "lap": 34,
+          "stop_number": 1,
+          "duration": 21.265
+        }
+      ]
+    },
+    "by_team": [
+      {
+        "constructor_id": "mclaren",
+        "constructor_name": "McLaren",
+        "avg_pitstop": 21.213,
+        "best_pitstop": 21.162,
+        "total_stops": 2
+      },
+      {
+        "constructor_id": "ferrari",
+        "constructor_name": "Ferrari",
+        "avg_pitstop": 21.581,
+        "best_pitstop": 21.351,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "racing_bulls",
+        "constructor_name": "Racing Bulls",
+        "avg_pitstop": 21.625,
+        "best_pitstop": 21.625,
+        "total_stops": 1
+      },
+      {
+        "constructor_id": "red_bull",
+        "constructor_name": "Red Bull",
+        "avg_pitstop": 21.862,
+        "best_pitstop": 21.464,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "mercedes",
+        "constructor_name": "Mercedes",
+        "avg_pitstop": 21.927,
+        "best_pitstop": 21.135,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "audi",
+        "constructor_name": "Audi",
+        "avg_pitstop": 22.047,
+        "best_pitstop": 21.613,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "cadillac",
+        "constructor_name": "Cadillac",
+        "avg_pitstop": 22.178,
+        "best_pitstop": 22.064,
+        "total_stops": 2
+      },
+      {
+        "constructor_id": "haas",
+        "constructor_name": "Haas",
+        "avg_pitstop": 22.429,
+        "best_pitstop": 22.045,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "williams",
+        "constructor_name": "Williams",
+        "avg_pitstop": 23.587,
+        "best_pitstop": 20.983,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "aston_martin",
+        "constructor_name": "Aston Martin",
+        "avg_pitstop": 23.786,
+        "best_pitstop": 21.439,
+        "total_stops": 4
+      },
+      {
+        "constructor_id": "alpine",
+        "constructor_name": "Alpine",
+        "avg_pitstop": 24.111,
+        "best_pitstop": 22.062,
+        "total_stops": 3
+      }
+    ]
+  },
+  "lap_source": {
+    "provider": "TracingInsights",
+    "upstream": "FastF1",
+    "dataset": "https://huggingface.co/buckets/tracinginsights/2026/tree/Abu%20Dhabi%20Grand%20Prix/Race",
+    "git_blob": "1f575a9b677d637a8f73fd62e579c24897749376",
+    "validation": "1154 completed laps and fastest lap cross-checked against FIA Doc 63"
+  },
+  "race_pace": {
+    "ALB": {
+      "avg_race_pace": 90.951,
+      "median_race_pace": 91.055,
+      "best_race_lap": 88.532,
+      "consistency_std": 1.243,
+      "laps_analyzed": 52,
+      "pace_delta_to_leader": 1.796
+    },
+    "ALO": {
+      "avg_race_pace": 91.201,
+      "median_race_pace": 91.376,
+      "best_race_lap": 89.172,
+      "consistency_std": 0.98,
+      "laps_analyzed": 52,
+      "pace_delta_to_leader": 2.046
+    },
+    "ANT": {
+      "avg_race_pace": 89.155,
+      "median_race_pace": 89.162,
+      "best_race_lap": 88.226,
+      "consistency_std": 0.761,
+      "laps_analyzed": 52,
+      "pace_delta_to_leader": 0.0
+    },
+    "BEA": {
+      "avg_race_pace": 90.404,
+      "median_race_pace": 90.712,
+      "best_race_lap": 88.953,
+      "consistency_std": 0.965,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 1.249
+    },
+    "BOR": {
+      "avg_race_pace": 91.137,
+      "median_race_pace": 91.114,
+      "best_race_lap": 89.754,
+      "consistency_std": 0.809,
+      "laps_analyzed": 32,
+      "pace_delta_to_leader": 1.982
+    },
+    "BOT": {
+      "avg_race_pace": 93.29,
+      "median_race_pace": 93.273,
+      "best_race_lap": 91.568,
+      "consistency_std": 0.93,
+      "laps_analyzed": 21,
+      "pace_delta_to_leader": 4.135
+    },
+    "CAM": {
+      "avg_race_pace": 90.889,
+      "median_race_pace": 90.974,
+      "best_race_lap": 88.799,
+      "consistency_std": 1.406,
+      "laps_analyzed": 51,
+      "pace_delta_to_leader": 1.734
+    },
+    "COL": {
+      "avg_race_pace": 90.479,
+      "median_race_pace": 90.44,
+      "best_race_lap": 88.587,
+      "consistency_std": 1.413,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 1.324
+    },
+    "GAS": {
+      "avg_race_pace": 90.628,
+      "median_race_pace": 90.511,
+      "best_race_lap": 90.027,
+      "consistency_std": 0.535,
+      "laps_analyzed": 54,
+      "pace_delta_to_leader": 1.473
+    },
+    "HAD": {
+      "avg_race_pace": 89.653,
+      "median_race_pace": 89.477,
+      "best_race_lap": 88.109,
+      "consistency_std": 1.246,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 0.498
+    },
+    "HAM": {
+      "avg_race_pace": 89.496,
+      "median_race_pace": 89.426,
+      "best_race_lap": 87.508,
+      "consistency_std": 1.321,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 0.341
+    },
+    "HUL": {
+      "avg_race_pace": 90.487,
+      "median_race_pace": 90.796,
+      "best_race_lap": 88.816,
+      "consistency_std": 0.998,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 1.332
+    },
+    "LAW": {
+      "avg_race_pace": 90.771,
+      "median_race_pace": 90.696,
+      "best_race_lap": 89.659,
+      "consistency_std": 0.585,
+      "laps_analyzed": 54,
+      "pace_delta_to_leader": 1.616
+    },
+    "LEC": {
+      "avg_race_pace": 89.513,
+      "median_race_pace": 89.565,
+      "best_race_lap": 87.97,
+      "consistency_std": 1.008,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 0.358
+    },
+    "NOR": {
+      "avg_race_pace": 89.633,
+      "median_race_pace": 89.987,
+      "best_race_lap": 87.949,
+      "consistency_std": 0.92,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 0.478
+    },
+    "PER": {
+      "avg_race_pace": 92.426,
+      "median_race_pace": 92.486,
+      "best_race_lap": 90.157,
+      "consistency_std": 1.583,
+      "laps_analyzed": 51,
+      "pace_delta_to_leader": 3.271
+    },
+    "PIA": {
+      "avg_race_pace": 89.502,
+      "median_race_pace": 89.747,
+      "best_race_lap": 88.07,
+      "consistency_std": 0.909,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 0.347
+    },
+    "RUS": {
+      "avg_race_pace": 89.321,
+      "median_race_pace": 89.308,
+      "best_race_lap": 87.85,
+      "consistency_std": 0.867,
+      "laps_analyzed": 52,
+      "pace_delta_to_leader": 0.166
+    },
+    "SAI": {
+      "avg_race_pace": 91.156,
+      "median_race_pace": 91.156,
+      "best_race_lap": 89.357,
+      "consistency_std": 1.338,
+      "laps_analyzed": 52,
+      "pace_delta_to_leader": 2.001
+    },
+    "STR": {
+      "avg_race_pace": 91.357,
+      "median_race_pace": 91.119,
+      "best_race_lap": 89.479,
+      "consistency_std": 1.373,
+      "laps_analyzed": 53,
+      "pace_delta_to_leader": 2.202
+    },
+    "VER": {
+      "avg_race_pace": 89.213,
+      "median_race_pace": 89.231,
+      "best_race_lap": 87.335,
+      "consistency_std": 1.106,
+      "laps_analyzed": 52,
+      "pace_delta_to_leader": 0.058
+    }
+  },
+  "tyre_management": {
+    "ALB": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "MEDIUM",
+          "laps": 13,
+          "avg_pace": 92.058,
+          "degradation_rate": 0.1902
+        },
+        {
+          "stint": 2,
+          "compound": "SOFT",
+          "laps": 25,
+          "avg_pace": 91.063,
+          "degradation_rate": 0.05
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 14,
+          "avg_pace": 89.723,
+          "degradation_rate": 0.1013
+        }
+      ],
+      "avg_degradation": 0.1138,
+      "management_score": 24
+    },
+    "ALO": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 13,
+          "avg_pace": 92.049,
+          "degradation_rate": 0.1536
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 20,
+          "avg_pace": 91.408,
+          "degradation_rate": 0.094
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 90.402,
+          "degradation_rate": 0.0657
+        }
+      ],
+      "avg_degradation": 0.1044,
+      "management_score": 30
+    },
+    "ANT": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 13,
+          "avg_pace": 89.829,
+          "degradation_rate": 0.1426
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 15,
+          "avg_pace": 89.525,
+          "degradation_rate": 0.105
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 24,
+          "avg_pace": 88.559,
+          "degradation_rate": 0.0087
+        }
+      ],
+      "avg_degradation": 0.0854,
+      "management_score": 43
+    },
+    "BEA": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 91.289,
+          "degradation_rate": 0.066
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 15,
+          "avg_pace": 90.774,
+          "degradation_rate": 0.0172
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 89.228,
+          "degradation_rate": 0.0174
+        }
+      ],
+      "avg_degradation": 0.0335,
+      "management_score": 78
+    },
+    "BOR": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 13,
+          "avg_pace": 91.326,
+          "degradation_rate": 0.1508
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 14,
+          "avg_pace": 91.339,
+          "degradation_rate": 0.1483
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 5,
+          "avg_pace": 90.08,
+          "degradation_rate": -0.0693
+        }
+      ],
+      "avg_degradation": 0.0766,
+      "management_score": 49
+    },
+    "BOT": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "MEDIUM",
+          "laps": 21,
+          "avg_pace": 93.29,
+          "degradation_rate": 0.1218
+        }
+      ],
+      "avg_degradation": 0.1218,
+      "management_score": 19
+    },
+    "CAM": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 22,
+          "avg_pace": 92.118,
+          "degradation_rate": 0.1033
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 14,
+          "avg_pace": 90.676,
+          "degradation_rate": 0.1484
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 15,
+          "avg_pace": 89.284,
+          "degradation_rate": 0.0378
+        }
+      ],
+      "avg_degradation": 0.0965,
+      "management_score": 36
+    },
+    "COL": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "MEDIUM",
+          "laps": 12,
+          "avg_pace": 91.996,
+          "degradation_rate": 0.226
+        },
+        {
+          "stint": 2,
+          "compound": "HARD",
+          "laps": 19,
+          "avg_pace": 90.813,
+          "degradation_rate": 0.1072
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 22,
+          "avg_pace": 89.364,
+          "degradation_rate": -0.0344
+        }
+      ],
+      "avg_degradation": 0.0996,
+      "management_score": 34
+    },
+    "GAS": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 14,
+          "avg_pace": 90.943,
+          "degradation_rate": 0.1571
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 40,
+          "avg_pace": 90.518,
+          "degradation_rate": 0.0002
+        }
+      ],
+      "avg_degradation": 0.0786,
+      "management_score": 48
+    },
+    "HAD": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 13,
+          "avg_pace": 89.999,
+          "degradation_rate": 0.1158
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 19,
+          "avg_pace": 90.392,
+          "degradation_rate": 0.1667
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 21,
+          "avg_pace": 88.769,
+          "degradation_rate": -0.0213
+        }
+      ],
+      "avg_degradation": 0.0871,
+      "management_score": 42
+    },
+    "HAM": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 14,
+          "avg_pace": 90.155,
+          "degradation_rate": 0.1578
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 19,
+          "avg_pace": 89.851,
+          "degradation_rate": 0.1198
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 20,
+          "avg_pace": 88.698,
+          "degradation_rate": -0.0443
+        }
+      ],
+      "avg_degradation": 0.0778,
+      "management_score": 48
+    },
+    "HUL": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 18,
+          "avg_pace": 91.39,
+          "degradation_rate": 0.0769
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 16,
+          "avg_pace": 90.816,
+          "degradation_rate": -0.0005
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 89.355,
+          "degradation_rate": 0.0309
+        }
+      ],
+      "avg_degradation": 0.0358,
+      "management_score": 76
+    },
+    "LAW": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 20,
+          "avg_pace": 91.342,
+          "degradation_rate": 0.044
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 34,
+          "avg_pace": 90.436,
+          "degradation_rate": 0.0293
+        }
+      ],
+      "avg_degradation": 0.0367,
+      "management_score": 76
+    },
+    "LEC": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 90.498,
+          "degradation_rate": 0.0928
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 15,
+          "avg_pace": 89.466,
+          "degradation_rate": 0.0667
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 88.566,
+          "degradation_rate": 0.0557
+        }
+      ],
+      "avg_degradation": 0.0717,
+      "management_score": 52
+    },
+    "NOR": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 29,
+          "avg_pace": 90.186,
+          "degradation_rate": 0.0365
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 24,
+          "avg_pace": 88.965,
+          "degradation_rate": 0.0957
+        }
+      ],
+      "avg_degradation": 0.0661,
+      "management_score": 56
+    },
+    "PER": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "MEDIUM",
+          "laps": 14,
+          "avg_pace": 93.888,
+          "degradation_rate": 0.2589
+        },
+        {
+          "stint": 2,
+          "compound": "SOFT",
+          "laps": 19,
+          "avg_pace": 92.468,
+          "degradation_rate": 0.0348
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 18,
+          "avg_pace": 91.244,
+          "degradation_rate": 0.1964
+        }
+      ],
+      "avg_degradation": 0.1634,
+      "management_score": 0
+    },
+    "PIA": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 32,
+          "avg_pace": 90.119,
+          "degradation_rate": 0.0413
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 21,
+          "avg_pace": 88.562,
+          "degradation_rate": 0.0499
+        }
+      ],
+      "avg_degradation": 0.0456,
+      "management_score": 70
+    },
+    "RUS": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 17,
+          "avg_pace": 89.972,
+          "degradation_rate": 0.0576
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 12,
+          "avg_pace": 89.574,
+          "degradation_rate": 0.1382
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 23,
+          "avg_pace": 88.708,
+          "degradation_rate": 0.0584
+        }
+      ],
+      "avg_degradation": 0.0847,
+      "management_score": 44
+    },
+    "SAI": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 16,
+          "avg_pace": 91.735,
+          "degradation_rate": 0.0774
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 15,
+          "avg_pace": 91.155,
+          "degradation_rate": 0.182
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 21,
+          "avg_pace": 90.715,
+          "degradation_rate": -0.0723
+        }
+      ],
+      "avg_degradation": 0.0624,
+      "management_score": 58
+    },
+    "STR": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 21,
+          "avg_pace": 92.275,
+          "degradation_rate": 0.1144
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 12,
+          "avg_pace": 91.017,
+          "degradation_rate": 0.0936
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 20,
+          "avg_pace": 90.596,
+          "degradation_rate": -0.1122
+        }
+      ],
+      "avg_degradation": 0.0319,
+      "management_score": 79
+    },
+    "VER": {
+      "stints": [
+        {
+          "stint": 1,
+          "compound": "SOFT",
+          "laps": 12,
+          "avg_pace": 89.887,
+          "degradation_rate": 0.1629
+        },
+        {
+          "stint": 2,
+          "compound": "MEDIUM",
+          "laps": 19,
+          "avg_pace": 89.943,
+          "degradation_rate": 0.1416
+        },
+        {
+          "stint": 3,
+          "compound": "SOFT",
+          "laps": 21,
+          "avg_pace": 88.167,
+          "degradation_rate": 0.0511
+        }
+      ],
+      "avg_degradation": 0.1185,
+      "management_score": 21
+    }
+  }
+}

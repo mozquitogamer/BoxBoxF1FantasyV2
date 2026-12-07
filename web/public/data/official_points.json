@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-07",
   "description": "Official F1 Fantasy points per round. These override pipeline-calculated actuals for price change predictions.",
   "rounds": {
     "1": {
@@ -888,6 +888,47 @@
         "haas": 9.0,
         "aston_martin": -34.0,
         "cadillac": 13.0
+      }
+    },
+    "25": {
+      "race": "Abu Dhabi Grand Prix",
+      "source": "https://fantasy.formula1.com/feeds/drivers/23_en.json",
+      "drivers": {
+        "RUS": 22.0,
+        "VER": 65.0,
+        "NOR": 21.0,
+        "PIA": 28.0,
+        "ANT": 29.0,
+        "LEC": 11.0,
+        "HAM": 19.0,
+        "HAD": 8.0,
+        "GAS": 7.0,
+        "SAI": 6.0,
+        "ALB": 4.0,
+        "ALO": 9.0,
+        "BEA": 11.0,
+        "LIN": -18.0,
+        "COL": 8.0,
+        "LAW": 6.0,
+        "STR": 7.0,
+        "BOR": -13.0,
+        "PER": 6.0,
+        "HUL": 4.0,
+        "BOT": -18.0,
+        "CAM": 10.0
+      },
+      "constructors": {
+        "red_bull": 78.0,
+        "mercedes": 71.0,
+        "mclaren": 69.0,
+        "ferrari": 50.0,
+        "racing_bulls": 8.0,
+        "alpine": 23.0,
+        "audi": -4.0,
+        "williams": 36.0,
+        "haas": 24.0,
+        "cadillac": -11.0,
+        "aston_martin": 20.0
       }
     }
   }
