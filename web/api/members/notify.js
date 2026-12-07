@@ -11,7 +11,6 @@ const { buildRecommendation } = require('../../lib/personalized-recommendations'
 const { resendRequest } = require('../../lib/email-subscriptions');
 const { activeSegmentContacts, ensurePitWallSegment } = require('../../lib/resend-segments');
 const { auditResendSegments, brazilHaasUpdate, sendV13Broadcast } = require('../../lib/simulation-broadcast');
-const { sendBeatV13ScoreReminder } = require('../../lib/beat-v13-score-reminder');
 const { syncOfficialLink } = require('./team');
 
 function inFilter(values) {
@@ -275,9 +274,6 @@ module.exports = async function notify(req, res) {
     const resendToken = forceResend ? String(req.body?.resend_token || '').trim() : null;
     if (forceResend && !/^[a-zA-Z0-9_-]{3,80}$/.test(resendToken)) {
         return res.status(400).json({ ok: false, message: 'A valid resend_token is required.' });
-    }
-    if (req.body?.audience === 'v13_score_reminder') {
-        return sendBeatV13ScoreReminder(res, { send: req.body.send === true });
     }
     if (req.body?.audience === 'resend_audit') return auditResendSegments(res);
     if (req.body?.audience === 'v13') return sendV13Broadcast(res, { resendToken });
