@@ -11,3 +11,4 @@ data/audit/inputs/** -text
 data/forecasts/weather/** -text
 data/v13/replays/** -text
 web/public/data/v13_sources/** -text
+web/public/2026-season-recap/*.pdf binary

@@ -2868,7 +2868,8 @@ def render_accuracy_page(summary: dict) -> str:
         f"<h1>F1 Fantasy Prediction Accuracy ({YEAR})</h1>"
         f'<p class="lede">A public track record for BoxBoxF1Fantasy predictions across completed {YEAR} rounds. This page shows the misses as well as the hits.</p>'
         '<p class="meta">Computed from the same prediction and actual-results JSON files used by the live Accuracy tab.</p>'
-        '<div class="btnrow"><a class="cta" href="/#accuracy">Open interactive Accuracy tab &rarr;</a></div>'
+        '<div class="btnrow"><a class="cta" href="/#accuracy">Open interactive Accuracy tab &rarr;</a>'
+        '<a class="cta" href="/2026-season-recap/">Read the 2026 season recap &rarr;</a></div>'
         '<div class="callout">'
         f'<strong>{completed} completed rounds analyzed.</strong> Driver points MAE: <strong>{summary["driver_mae"]:.1f}</strong> &middot; '
         f'Constructor points MAE: <strong>{summary["constructor_mae"]:.1f}</strong> &middot; '
@@ -6330,6 +6331,10 @@ def main() -> None:
 
     refresh_retained_engagement_blocks()
     refresh_retained_footer_links()
+
+    if (WEB / "2026-season-recap" / "index.html").exists():
+        rel_paths.append("2026-season-recap/")
+        lastmods["2026-season-recap/"] = "2026-12-07"
 
     for path in rel_paths + legal_paths:
         lastmods[path] = max(lastmods.get(path, SEO_CONTENT_LASTMOD), SEO_CONTENT_LASTMOD)
