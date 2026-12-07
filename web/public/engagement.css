@@ -12,6 +12,7 @@
     border: 0 !important;
 }
 .email-updates-panel[hidden],
+.email-updates-consent[hidden],
 .adsense-banner[hidden],
 .bottom-banner[hidden],
 .bottom-banner-image[hidden],
