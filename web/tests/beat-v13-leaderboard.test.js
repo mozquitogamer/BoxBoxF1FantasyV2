@@ -5,13 +5,14 @@ const assert = require('node:assert/strict');
 const {
     buildConfirmedLeaderboardEntries,
     buildLeaderboard,
+    buildPendingRows,
     cleanTeamName,
     loadV13Record,
     teamReference,
     v13RecordFromData,
 } = require('../lib/beat-v13-leaderboard');
 
-test('only confirmed entrants with a live linked team become public rows', () => {
+test('confirmed entrants receive scored or privacy-safe pending rows', () => {
     const result = buildConfirmedLeaderboardEntries([
         {
             id: 'pending', email_normalized: 'pending@example.com', status: 'pending',
@@ -37,6 +38,13 @@ test('only confirmed entrants with a live linked team become public rows', () =>
     assert.equal(result.linked_count, 2);
     assert.equal(result.scored_count, 1);
     assert.deepEqual(result.teams, [{ id: 'official-1', slot: 2, name: 'Fast Team', points: 2700, rank: 4 }]);
+    assert.equal(result.pending.length, 2);
+    const pending = buildPendingRows(result.pending);
+    assert.deepEqual(pending.map(row => [row.status, row.rank, row.points]), [
+        ['awaiting_team', null, null], ['awaiting_score', null, null],
+    ]);
+    assert.equal(pending[0].team_name, null);
+    assert.equal(JSON.stringify(pending).includes('confirmed-unlinked'), false);
     const publicRows = buildLeaderboard(result.teams, { points: 2541 });
     assert.equal(publicRows.some(row => row.team_name === 'Not Yet'), false);
     assert.equal(publicRows.some(row => row.team_name === 'Missing Feed Team'), false);
@@ -83,8 +91,8 @@ test('team names are normalized and bounded', () => {
 
 test('loads the published V13 full-season record', () => {
     const record = loadV13Record();
-    assert.equal(record.points, 2840);
-    assert.equal(record.through_round, 14);
+    assert.equal(record.points, 5778);
+    assert.equal(record.through_round, 25);
 });
 
 test('V13 leaderboard prefers scored live history over the research replay', () => {
@@ -110,4 +118,19 @@ test('V13 leaderboard falls back to replay data before live scoring starts', () 
 
     assert.equal(record.points, 2594);
     assert.equal(record.through_round, 13);
+});
+
+test('scoring keeps zero and does not infer a team from another entrant’s name', () => {
+    const result = buildConfirmedLeaderboardEntries([
+        { id: 'A', status: 'confirmed', official_team_id: 'a', official_team_name: 'Identical Name', official_team_slot: 1 },
+        { id: 'B', status: 'confirmed', official_team_id: 'b', official_team_name: 'Identical Name', official_team_slot: 1 },
+        { id: 'C', status: 'confirmed', official_team_id: 'c', official_team_name: 'Identical Name', official_team_slot: 1 },
+        { id: 'D', status: 'withdrawn', confirmed_at: '2026-10-01T00:00:00Z' },
+    ], [
+        { id: 'a', slot: 1, name: 'Renamed Team', points: 0 },
+        { id: 'b', slot: 1, name: 'Identical Name', points: null },
+    ]);
+    assert.equal(result.confirmed_count, 3);
+    assert.deepEqual(result.teams.map(team => [team.name, team.points]), [['Renamed Team', 0]]);
+    assert.equal(result.pending.length, 2);
 });

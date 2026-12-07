@@ -118,7 +118,8 @@ test('rejects tampered and expired subscription tokens', () => {
     assert.equal(verifySubscriptionToken(token, 'test-secret', now + 61 * 60 * 1000), null);
 });
 
-test('subscribe handler sends a confirmation email and one scheduled reminder', async () => {
+test('subscribe handler sends a confirmation email and one scheduled reminder', async (t) => {
+    t.mock.method(Date, 'now', () => Date.parse('2026-11-01T00:00:00Z'));
     const restoreEnv = withEmailEnv();
     const originalFetch = global.fetch;
     const calls = [];
@@ -222,7 +223,8 @@ test('competition standings exclude unregistered public-league teams', async () 
     assert.deepEqual(res.body.leaderboard.map(row => row.kind), ['v13']);
 });
 
-test('confirm handler adds a verified address to the alert segment', async () => {
+test('confirm handler adds a verified address to the alert segment', async (t) => {
+    t.mock.method(Date, 'now', () => Date.parse('2026-11-01T00:00:00Z'));
     const restoreEnv = withEmailEnv();
     const originalFetch = global.fetch;
     const calls = [];

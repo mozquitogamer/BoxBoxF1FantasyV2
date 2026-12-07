@@ -4,8 +4,6 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const MAX_PUBLIC_TEAMS = 250;
-
 function numberOrZero(value) {
     const number = Number(value);
     return Number.isFinite(number) ? number : 0;
@@ -33,8 +31,8 @@ function normalizeEntrant(entry) {
     const row = entry && typeof entry === 'object' ? entry : {};
     const status = String(firstValue(row, ['status', 'entry_status', 'registration_status']) || '').trim().toLowerCase();
     const confirmedAt = firstValue(row, ['confirmed_at', 'confirmedAt', 'email_confirmed_at', 'verified_at', 'registered_at']);
-    const confirmed = Boolean(confirmedAt)
-        || ['confirmed', 'verified'].includes(status);
+    const confirmed = !['pending', 'withdrawn'].includes(status)
+        && (Boolean(confirmedAt) || ['confirmed', 'verified'].includes(status));
 
     const officialTeamId = String(firstValue(row, [
         'official_team_id', 'officialTeamId', 'f1_team_id', 'f1TeamId', 'team_id', 'teamId',
@@ -64,60 +62,60 @@ function normalizeFeedTeam(team) {
     const id = String(firstValue(row, ['id', 'team_id', 'teamId', 'official_team_id']) || '').trim();
     const name = cleanTeamName(firstValue(row, ['name', 'team_name', 'teamName', 'official_team_name']));
     const slot = integerOrNull(firstValue(row, ['slot', 'team_slot', 'teamSlot']));
-    if (!id || !name || !slot || slot > 3) return null;
+    const points = firstValue(row, [
+        'points', 'overall_points', 'overallPoints', 'total_points', 'totalPoints', 'ovpoints', 'ovPoints',
+    ]);
+    if (!id || !name || !slot || slot > 3 || points === null || !Number.isFinite(Number(points))) return null;
     return {
         id,
         name,
         slot,
-        points: numberOrZero(firstValue(row, [
-            'points', 'overall_points', 'overallPoints', 'total_points', 'totalPoints', 'ovpoints', 'ovPoints',
-        ])),
+        points: Number(points),
         rank: integerOrNull(firstValue(row, [
             'rank', 'league_rank', 'leagueRank', 'overall_rank', 'overallRank', 'ovrank', 'ovRank',
         ])),
     };
 }
 
-function matchFeedTeam(entrant, feedTeams) {
-    const normalized = normalizeEntrant(entrant);
-    if (!normalized.linked) return null;
-    const teams = (Array.isArray(feedTeams) ? feedTeams : []).map(normalizeFeedTeam).filter(Boolean);
-    const exactId = teams.find(team => team.id === normalized.official_team_id && team.slot === normalized.team_slot);
-    if (exactId) return exactId;
-    const normalizedName = normalized.official_team_name.toLowerCase();
-    return teams.find(team => team.slot === normalized.team_slot && team.name.toLowerCase() === normalizedName) || null;
-}
-
-/**
- * Convert private entrant rows plus the public F1 feed into public board rows.
- * This is deliberately the only place where entry rows become leaderboard
- * rows: email, manager names, and internal user identifiers never cross this
- * boundary. The caller can use the counts to explain the provisional board.
- */
 function buildConfirmedLeaderboardEntries(entries, feedTeams) {
-    const all = (Array.isArray(entries) ? entries : []).map(normalizeEntrant);
-    const confirmed = all.filter(entry => entry.confirmed);
-    const linked = confirmed.filter(entry => entry.linked);
-    const scored = linked.map(entry => ({ entry, team: matchFeedTeam(entry, feedTeams) })).filter(item => item.team);
-    const seenTeams = new Set();
-    const teams = scored.map(({ entry, team }) => ({
-        id: team.id || entry.official_team_id,
-        slot: team.slot || entry.team_slot,
-        name: team.name || entry.official_team_name,
-        points: team.points,
-        rank: team.rank,
-    })).filter(team => {
-        const key = `${team.id}:${team.slot}`;
-        if (seenTeams.has(key)) return false;
-        seenTeams.add(key);
-        return true;
-    });
+    const confirmed = (Array.isArray(entries) ? entries : []).map(normalizeEntrant).filter(entry => entry.confirmed);
+    const teamsByIdAndSlot = new Map((Array.isArray(feedTeams) ? feedTeams : [])
+        .map(normalizeFeedTeam).filter(Boolean).map(team => [`${team.id}:${team.slot}`, team]));
+    const teams = [];
+    const pending = [];
+    let linkedCount = 0;
+
+    for (const entry of confirmed) {
+        if (entry.linked) linkedCount += 1;
+        const key = `${entry.official_team_id}:${entry.team_slot}`;
+        const team = entry.linked ? teamsByIdAndSlot.get(key) : null;
+        if (team) {
+            teams.push(team);
+            teamsByIdAndSlot.delete(key);
+        } else {
+            pending.push(entry);
+        }
+    }
+
     return {
         teams,
+        pending,
         confirmed_count: confirmed.length,
-        linked_count: linked.length,
-        scored_count: scored.length,
+        linked_count: linkedCount,
+        scored_count: teams.length,
     };
+}
+
+function buildPendingRows(entries) {
+    return entries.map(entry => ({
+        kind: 'pending',
+        team_ref: teamReference({ id: `pending:${entry.id}` }),
+        team_name: entry.linked ? entry.official_team_name : null,
+        rank: null,
+        points: null,
+        margin_vs_v13: null,
+        status: entry.linked ? 'awaiting_score' : 'awaiting_team',
+    }));
 }
 
 function teamReference(team) {
@@ -150,9 +148,7 @@ function buildLeaderboard(teams, v13Record) {
                 ? Number(team.rank)
                 : null,
         }))
-        .filter(team => team.team_name)
-        .sort((left, right) => right.points - left.points || left.team_name.localeCompare(right.team_name))
-        .slice(0, MAX_PUBLIC_TEAMS);
+        .filter(team => team.team_name);
 
     const ranked = assignRanks([
         ...communityRows,
@@ -192,12 +188,11 @@ function loadV13Record() {
 }
 
 module.exports = {
-    MAX_PUBLIC_TEAMS,
     buildLeaderboard,
     buildConfirmedLeaderboardEntries,
+    buildPendingRows,
     cleanTeamName,
     loadV13Record,
-    matchFeedTeam,
     normalizeEntrant,
     normalizeFeedTeam,
     teamReference,

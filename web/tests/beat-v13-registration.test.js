@@ -133,6 +133,8 @@ function makeFakeProvider(initialEntry = null, cancellation = {}) {
 }
 
 function withEnv() {
+    const originalNow = Date.now;
+    Date.now = () => Date.parse('2026-11-01T00:00:00Z');
     const keys = [
         'RESEND_API_KEY', 'RESEND_FROM', 'RESEND_SIM_UPDATES_SEGMENT_ID',
         'SUBSCRIPTION_SIGNING_SECRET', 'BEAT_V13_SESSION_SECRET',
@@ -152,6 +154,7 @@ function withEnv() {
         VERCEL_ENV: 'production',
     });
     return () => {
+        Date.now = originalNow;
         for (const [key, value] of Object.entries(previous)) {
             if (value === undefined) delete process.env[key];
             else process.env[key] = value;
@@ -327,6 +330,37 @@ test('expired confirmation tells the entrant how to request a new link', async (
         assert.equal(response.statusCode, 400);
         assert.match(response.body, /expired or invalid/);
         assert.match(response.body, /Request a new confirmation link/);
+    } finally {
+        global.fetch = originalFetch;
+        restore();
+    }
+});
+
+test('closed registration reissues links only to confirmed entrants', async () => {
+    const restore = withEnv();
+    const originalFetch = global.fetch;
+    const provider = makeFakeProvider({
+        id: ENTRY_ID, email_normalized: 'confirmed@example.com', status: 'confirmed',
+        confirmed_at: '2026-10-01T00:00:00Z',
+    });
+    global.fetch = provider.fetchMock;
+    Date.now = () => Date.parse('2026-12-07T08:00:00Z');
+    try {
+        const existing = mockResponse();
+        const accessRequest = request('confirmed@example.com', '127.0.0.31');
+        delete accessRequest.body.consent;
+        await subscribe(accessRequest, existing);
+        const unknown = mockResponse();
+        await subscribe(request('new@example.com', '127.0.0.32'), unknown);
+        assert.equal(existing.statusCode, 202);
+        assert.equal(unknown.statusCode, 202);
+        assert.deepEqual(existing.body, unknown.body);
+        assert.equal(provider.entries.size, 1);
+        assert.equal(provider.resendCalls.length, 1);
+
+        const confirmation = mockResponse();
+        await confirm({ method: 'GET', headers: {}, query: { token: tokenFromCall(provider) } }, confirmation);
+        assert.equal(confirmation.statusCode, 303);
     } finally {
         global.fetch = originalFetch;
         restore();

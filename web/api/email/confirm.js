@@ -147,16 +147,6 @@ module.exports = async function confirm(req, res) {
         return res.status(503).send(htmlPage('Confirmation is not ready', 'Beat V13 confirmation is temporarily unavailable. Please try again later.', false, REGISTER_URL, 'Try again'));
     }
 
-    if (!isBeatV13RegistrationOpen()) {
-        return res.status(410).send(htmlPage(
-            'Registration closed',
-            'Beat V13 registration closed at the Round 23 F1 Fantasy team lock.',
-            false,
-            REGISTER_URL,
-            'View Beat V13',
-        ));
-    }
-
     const token = queryParam(req, 'token');
     const subscription = verifySubscriptionToken(token, config.signingSecret);
     if (!subscription) {
@@ -178,6 +168,16 @@ module.exports = async function confirm(req, res) {
                 false,
                 REGISTER_URL,
                 'Request a new confirmation link',
+            ));
+        }
+
+        if (entry.status !== 'confirmed' && !isBeatV13RegistrationOpen()) {
+            return res.status(410).send(htmlPage(
+                'Registration closed',
+                'Beat V13 registration closed at the Round 23 F1 Fantasy team lock.',
+                false,
+                REGISTER_URL,
+                'View Beat V13',
             ));
         }
 

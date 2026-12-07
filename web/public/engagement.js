@@ -143,17 +143,18 @@ window.BoxBoxFreeAccess = Object.freeze({
             return;
         }
 
-        if (Date.now() >= BEAT_V13_REGISTRATION_DEADLINE) {
-            panel.hidden = false;
-            if (window.BoxBoxFreeAccess.renderConfirmedPanel(panel)) return;
-            form.hidden = true;
+        const registrationClosed = Date.now() >= BEAT_V13_REGISTRATION_DEADLINE;
+        const submitLabel = registrationClosed ? 'Email my access link' : 'Register free';
+        if (registrationClosed) {
             const eyebrow = panel.querySelector('.email-updates-eyebrow');
             const title = panel.querySelector('.email-updates-copy h2');
             const body = panel.querySelector('.email-updates-copy p');
-            if (eyebrow) eyebrow.textContent = 'Beat V13 registration · Closed';
-            if (title) title.textContent = 'The grid is locked';
-            if (body) body.textContent = 'Registration closed at the Las Vegas F1 Fantasy team lock. Registered entrants will receive the final submission instructions after the season.';
-            return;
+            if (eyebrow) eyebrow.textContent = 'Beat V13 entrant access';
+            if (title) title.textContent = 'Open your competition entry';
+            if (body) body.textContent = 'Use your registered email to open your dashboard and connect your official F1 Fantasy team.';
+            form.querySelector('.email-updates-consent')?.setAttribute('hidden', '');
+            form.elements.consent.required = false;
+            submit.textContent = submitLabel;
         }
 
         // Ship the public flag independently of private delivery credentials.
@@ -176,8 +177,8 @@ window.BoxBoxFreeAccess = Object.freeze({
             const consent = form.elements.consent.checked;
             const website = form.elements.website.value;
 
-            if (!email || !consent) {
-                setStatus(status, 'Enter your email and confirm your free Beat V13 registration.', 'error');
+            if (!email || (!registrationClosed && !consent)) {
+                setStatus(status, registrationClosed ? 'Enter your registered email.' : 'Enter your email and confirm your free Beat V13 registration.', 'error');
                 return;
             }
 
@@ -200,6 +201,7 @@ window.BoxBoxFreeAccess = Object.freeze({
                     result.message || 'Check your inbox and confirm your free Beat V13 registration.',
                     'success'
                 );
+                if (registrationClosed) return;
                 if (result.entry_status === 'confirmed') {
                     window.BoxBoxFreeAccess.showRegistrationConfirmed(result.message, form);
                 } else {
@@ -220,7 +222,7 @@ window.BoxBoxFreeAccess = Object.freeze({
                 window.BoxBoxFreeAccess.showRegistrationError(error.message || 'Something went wrong. Please try again in a moment.', form);
             } finally {
                 submit.disabled = false;
-                submit.textContent = 'Register free';
+                submit.textContent = submitLabel;
             }
         });
     }

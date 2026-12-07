@@ -193,12 +193,11 @@ module.exports = async function subscribe(req, res) {
         return res.status(403).json({ ok: false, message: 'Request origin was not accepted.' });
     }
 
-    if (!isBeatV13RegistrationOpen()) {
-        return res.status(410).json({
-            ok: false,
-            message: 'Beat V13 registration closed at the Round 23 F1 Fantasy team lock.',
-        });
-    }
+    const registrationOpen = isBeatV13RegistrationOpen();
+    const accessResponse = {
+        ok: true,
+        message: 'If this email has a confirmed Beat V13 entry, we sent a secure dashboard access link.',
+    };
 
     let body = req.body || {};
     if (typeof body === 'string') {
@@ -208,6 +207,7 @@ module.exports = async function subscribe(req, res) {
 
     // Honeypot fields are intentionally answered as success to avoid teaching bots.
     if (body.website) {
+        if (!registrationOpen) return res.status(202).json(accessResponse);
         return res.status(202).json({
             ok: true,
             entry_status: 'pending',
@@ -219,7 +219,7 @@ module.exports = async function subscribe(req, res) {
     if (!isValidEmail(email)) {
         return res.status(400).json({ ok: false, message: 'Enter a valid email address, then try again.' });
     }
-    if (body.consent !== true) {
+    if (registrationOpen && body.consent !== true) {
         return res.status(400).json({ ok: false, message: 'Please confirm your free Beat V13 registration, then try again.' });
     }
     const throttle = consumeRateLimit(req, 'beat-v13-subscribe', { limit: 5, windowMs: 60 * 60 * 1000 });
@@ -228,6 +228,10 @@ module.exports = async function subscribe(req, res) {
     const now = Date.now();
     try {
         const existing = await findBeatV13Entry(email);
+        if (!registrationOpen) {
+            if (existing?.status === 'confirmed') await sendAccessLink(existing, email, config, now);
+            return res.status(202).json(accessResponse);
+        }
         if (existing?.status === 'withdrawn' && existing.reminder_provider_id) {
             await cancelScheduledReminder(existing.reminder_provider_id, config);
         }

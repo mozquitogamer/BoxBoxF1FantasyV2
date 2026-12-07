@@ -6,6 +6,7 @@ const { listBeatV13Entries } = require('../../lib/beat-v13-entries');
 const {
     buildConfirmedLeaderboardEntries,
     buildLeaderboard,
+    buildPendingRows,
     loadV13Record,
 } = require('../../lib/beat-v13-leaderboard');
 
@@ -60,12 +61,13 @@ async function beatV13Leaderboard(req, res) {
             confirmed_entrant_count: competition.confirmed_count,
             linked_entrant_count: competition.linked_count,
             scored_entrant_count: competition.scored_count,
+            pending_entrant_count: competition.pending.length,
             field_size: competition.scored_count,
             database_available: databaseAvailable,
             v13: v13Row,
             leader: leader ? { rank: leader.rank, team_name: leader.team_name, points: leader.points, kind: leader.kind } : null,
-            leaderboard: rows,
-            eligibility_note: 'Provisional live board: only confirmed Beat V13 entrants who have linked an official team in the Box Box F1 Fantasy league and whose current score is visible in that public feed are shown. Confirmed entrants without a linked team are counted above but are not shown until they connect one. Email addresses and manager names remain private. Joining the league is only required for automated live tracking; the original end-season screenshot eligibility still applies.',
+            leaderboard: [...rows, ...buildPendingRows(competition.pending)],
+            eligibility_note: 'Rankings are provisional. Confirmed entrants receive a rank once an official season score is available. Email addresses and manager names stay private. The public league powers live scoring. End-of-season screenshot eligibility still applies.',
         };
         cachedLeaderboardAt = Date.now();
         return res.status(200).json(cachedLeaderboard);

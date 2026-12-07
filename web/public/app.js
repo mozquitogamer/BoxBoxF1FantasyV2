@@ -736,15 +736,16 @@ function v13IsCommunityRow(row) {
 
 function v13LeaderboardRows(data, selectedRef) {
     const allRows = Array.isArray(data?.leaderboard) ? data.leaderboard : [];
-    const visible = allRows.slice(0, 10);
-    const addIfMissing = row => {
-        if (row && !visible.some(item => item.team_ref === row.team_ref)) visible.push(row);
-    };
-    addIfMissing(allRows.find(row => row.kind === 'v13'));
-    addIfMissing(allRows.find(row => row.team_ref === selectedRef));
-    visible.sort((left, right) => Number(left.rank) - Number(right.rank));
-
-    return visible.map(row => {
+    return allRows.map(row => {
+        if (row.kind === 'pending') {
+            const status = row.status === 'awaiting_score' ? 'Awaiting official score' : 'Team not linked';
+            return `<tr>
+                <td>&mdash;</td>
+                <td><span class="v13-leaderboard-team">${v13Escape(row.team_name || 'Registered entrant')}</span><small class="v13-pending-score">${status}</small></td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+            </tr>`;
+        }
         const selected = row.team_ref === selectedRef;
         const margin = Number(row.margin_vs_v13 || 0);
         const marginClass = row.kind === 'v13' ? 'benchmark' : margin > 0 ? 'ahead' : margin < 0 ? 'behind' : 'level';
@@ -765,13 +766,13 @@ function v13PersonalPanel() {
            <button class="v13-entry-state action" id="v13DashboardSignOut" type="button">Sign out</button>`
         : confirmedOnBrowser
             ? '<span class="v13-entry-state confirmed">\u2713 Entry email confirmed on this browser</span>'
-            : '<button class="v13-entry-state action" id="v13DashboardRegister" type="button">Confirm my free entry</button>';
+            : '<button class="v13-entry-state action" id="v13DashboardRegister" type="button">Access my entry</button>';
     const linkedTeam = signedIn && v13SessionData.linked
         ? `<div class="v13-linked-team"><span>Live team connected</span><strong>${v13Escape(v13SessionData.official_team_name)} · T${Number(v13SessionData.team_slot || 0)}</strong>${v13SessionData.scored ? `<small>${Number(v13SessionData.points || 0).toLocaleString()} pts${v13SessionData.rank ? ` · Rank #${Number(v13SessionData.rank).toLocaleString()}` : ''}</small>` : '<small>Waiting for the public league feed to refresh</small>'}</div>`
         : signedIn
             ? `<div class="v13-team-link-box"><strong>Connect your official team for live scoring</strong><p>Join the Box Box F1 Fantasy league with code <b>P1JZAGNMP04</b>, then search your exact team name and choose the correct T1/T2/T3 slot. Pit Wall is not required.</p><a href="https://fantasy.formula1.com/en/leagues/join/P1JZAGNMP04" target="_blank" rel="noopener">Join the Box Box league ↗</a><form id="v13TeamLinkForm"><label for="v13TeamSearch">Exact official team name</label><div><input id="v13TeamSearch" name="team_name" type="search" minlength="2" maxlength="100" placeholder="e.g. Boxed In" required><button type="submit">Find my team</button></div></form><div id="v13TeamLinkResults" role="status" aria-live="polite"></div></div>`
             : '';
-    return `<div class="v13-team-finder-copy"><span>Official competition standings</span><h3>Confirmed entrants only</h3><p>Joining the public league by itself does not enter the competition. Confirm your free Beat V13 account, then connect an official team if you want its live score shown here.</p></div>
+    return `<div class="v13-team-finder-copy"><span>Official competition standings</span><h3>Connect your competition team</h3><p>Registered entrants can sign in with their entry email and link their official F1 Fantasy team to show their season score here.</p></div>
         <div class="v13-personal-actions">${entryState}</div>
         ${linkedTeam}
         <p class="v13-device-note">Email addresses and manager names stay private. League membership is used only for automated live tracking; the original end-season screenshot eligibility remains.</p>`;
@@ -805,8 +806,8 @@ function renderV13Leaderboard() {
         <div class="v13-dashboard-grid">
             <article class="v13-personal-card">${v13PersonalPanel()}</article>
             <article class="v13-leaderboard-card">
-                <div class="v13-leaderboard-heading"><div><span>Beat V13 competition</span><h3>Provisional live standings</h3></div><em>Confirmed + linked teams only &middot; Top 10</em></div>
-                <div class="v13-leaderboard-scroll"><table><thead><tr><th>Rank</th><th>Team</th><th>Points</th><th>vs V13</th></tr></thead><tbody>${v13LeaderboardRows(data, '')}</tbody></table></div>
+                <div class="v13-leaderboard-heading"><div><span>Beat V13 competition</span><h3>Provisional live standings</h3></div><em>All confirmed entrants</em></div>
+                <div class="v13-leaderboard-scroll" role="region" aria-label="Beat V13 standings" tabindex="0"><table><thead><tr><th>Rank</th><th>Team</th><th>Points</th><th>vs V13</th></tr></thead><tbody>${v13LeaderboardRows(data, '')}</tbody></table></div>
             </article>
         </div>
         <p class="v13-dashboard-eligibility">${v13Escape(data.eligibility_note)}</p>`;

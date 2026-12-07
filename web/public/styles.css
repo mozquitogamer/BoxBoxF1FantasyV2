@@ -4055,7 +4055,9 @@ table.sortable th.sort-desc::after {
 .v13-device-note { margin:10px 0 0; font-size:.67rem; }
 .v13-leaderboard-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:11px; }
 .v13-leaderboard-heading em { color:var(--text-secondary); font-size:.66rem; font-style:normal; text-transform:uppercase; }
-.v13-leaderboard-scroll { overflow-x:auto; }
+.v13-leaderboard-scroll { max-height:32rem; overflow:auto; }
+.v13-leaderboard-scroll thead { position:sticky; top:0; background:var(--bg-card); z-index:1; }
+.v13-pending-score { color:var(--text-secondary); }
 .v13-leaderboard-card table { width:100%; border-collapse:collapse; font-size:.74rem; }
 .v13-leaderboard-card th { padding:7px 9px; border-bottom:1px solid var(--border); color:var(--text-secondary); font-size:.62rem; letter-spacing:.07em; text-align:left; text-transform:uppercase; }
 .v13-leaderboard-card th:nth-child(3),
