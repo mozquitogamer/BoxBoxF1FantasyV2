@@ -1,0 +1,50 @@
+name: Send Beat V13 final score reminder
+
+on:
+  push:
+    branches: [master]
+    paths: [.github/workflows/beat-v13-final-score-reminder.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: beat-v13-final-score-reminder
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check published standings and the reminder audience
+        env:
+          MEMBER_NOTIFICATION_SECRET: ${{ secrets.MEMBER_NOTIFICATION_SECRET }}
+        run: |
+          set -eu
+          for attempt in $(seq 1 20); do
+            if standings="$(curl --silent --show-error --fail 'https://boxboxf1fantasy.com/api/email/status/?resource=beat-v13-leaderboard')" &&
+               printf '%s' "$standings" | jq -e '.ok and .through_round == 25 and .database_available and .scored_entrant_count > 0 and (.pending_entrant_count != null)' >/dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 20 ]; then exit 1; fi
+            sleep 10
+          done
+          audit="$(curl --silent --show-error --fail-with-body --max-time 60 \
+            --header "Authorization: Bearer ${MEMBER_NOTIFICATION_SECRET}" \
+            --header 'Content-Type: application/json' \
+            --data '{"audience":"v13_score_reminder"}' \
+            'https://boxboxf1fantasy.com/api/members/notify/')"
+          jq -e --argjson board "$standings" '
+            .ok and .confirmed == $board.confirmed_entrant_count and .linked == $board.linked_entrant_count
+            and .scored == $board.scored_entrant_count and .recipients == $board.pending_entrant_count and .sent == 0
+          ' <<< "$audit" >/dev/null
+          printf 'Audience verified: %s\n' "$audit"
+
+      - name: Send one private reminder to each entrant awaiting a score
+        env:
+          MEMBER_NOTIFICATION_SECRET: ${{ secrets.MEMBER_NOTIFICATION_SECRET }}
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 65 \
+            --header "Authorization: Bearer ${MEMBER_NOTIFICATION_SECRET}" \
+            --header 'Content-Type: application/json' \
+            --data '{"audience":"v13_score_reminder","send":true}' \
+            'https://boxboxf1fantasy.com/api/members/notify/'
