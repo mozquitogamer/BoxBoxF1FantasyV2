@@ -749,6 +749,19 @@ def sample_positions(raw_scores: np.ndarray, noise_base: float,
     return positions
 
 
+def classified_positions(positions: np.ndarray, retired: np.ndarray) -> np.ndarray:
+    """Compact a 1-based finishing permutation. DNF slots retain the field-size sentinel."""
+    if not retired.any():
+        return positions
+    # Count retired cars strictly ahead of each surviving car in this draw.
+    n = len(positions)
+    holes = np.zeros(n + 1, dtype=int)
+    holes[positions[retired]] = 1
+    finish = positions - holes.cumsum()[positions]
+    finish[retired] = n
+    return finish
+
+
 def sample_overtakes(grid_positions: np.ndarray, race_positions: np.ndarray,
                      dnf_mask: np.ndarray, rng: np.random.Generator,
                      is_sprint: bool = False,
@@ -1086,9 +1099,9 @@ def run_simulations(
         quali_raw = pred_df["predicted_quali_raw"].values.astype(float)
         race_raw = pred_df["predicted_race_raw"].values.astype(float)
     else:
-        # Older format: synthesize continuous scores from discrete positions
-        quali_raw = pred_df["predicted_quali_position"].values.astype(float)
-        race_raw = pred_df["predicted_race_position"].values.astype(float)
+        # Smaller positions must yield higher scores in sample_positions.
+        quali_raw = -pred_df["predicted_quali_position"].values.astype(float)
+        race_raw = -pred_df["predicted_race_position"].values.astype(float)
 
     # Z-score normalize raw scores, preserving performance gaps.
     # Unlike quantile transform (which destroys gaps by mapping to uniform spacing),
@@ -1327,11 +1340,12 @@ def run_simulations(
             constructor_ids=constructors, team_shocks=race_team_shocks,
             asset_noise_multipliers=asset_noise_multipliers,
         )
-        # DNF drivers get position = grid_size (last)
-        race_positions[dnf_mask] = GRID_SIZE
+        # Attrition earns position changes but is not evidence of on-track passes.
+        running_order = race_positions
+        race_positions = classified_positions(running_order, dnf_mask)
 
         # 4. Sample overtakes (use driver-specific history when available)
-        overtakes = sample_overtakes(grid_positions, race_positions, dnf_mask, rng,
+        overtakes = sample_overtakes(grid_positions, running_order, dnf_mask, rng,
                                      driver_ids=driver_id_list, overtake_history=overtake_hist,
                                      overtake_mult=overtake_mult)
         # Retirees keep the overtakes they made before retiring (sample_overtakes
@@ -1376,11 +1390,12 @@ def run_simulations(
                                                 team_shocks=sprint_team_shocks,
                                                 asset_noise_multipliers=asset_noise_multipliers)
             sprint_dnf_mask = rng.random(n_drivers) < (dnf_probs * 0.5)  # Lower DNF in sprint
-            sprint_positions[sprint_dnf_mask] = GRID_SIZE
+            sprint_order = sprint_positions
+            sprint_positions = classified_positions(sprint_order, sprint_dnf_mask)
             # Sprint grid: fixed actual (post-SQ) or this sim's sampled quali (pre-SQ)
             sprint_grid_for_sim = sprint_grid_actual if sprint_grid_actual is not None else quali_positions
             sprint_overtakes = sample_overtakes(
-                sprint_grid_for_sim, sprint_positions, sprint_dnf_mask, rng, is_sprint=True,
+                sprint_grid_for_sim, sprint_order, sprint_dnf_mask, rng, is_sprint=True,
                 driver_ids=driver_id_list, overtake_history=overtake_hist,
                 overtake_mult=overtake_mult
             )
