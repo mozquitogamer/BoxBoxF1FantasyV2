@@ -1,5 +1,24 @@
 # BoxBox 2027 research branch
 
+**Start with [the manual](GUIDE.md)** for the current replay, field definitions, a hand calculation and the run commands. See [the research log](LOG.md) for decisions and unresolved failures. The original experiments below remain the benchmark. The new replay lives in [results](results), including [round diagnostics](results/rounds.csv), [asset audit](results/asset_replay.csv), [forecast rankings](results/accuracy.csv) and [manager scores](results/seasons.csv). Rebuild the large files locally with the guide.
+
+## Product scope and release decisions
+
+The first two milestones now have runnable code. The shared-draw research replay replaces the approximate team correction for testing. Replaying telemetry ingestion and benchmarking the full live pipeline remain open. Use the log for measured results. Preserve the prior champion until a challenger survives the same restart tests.
+
+| Product | First useful answer | Acceptance check |
+|---|---|---|
+| A · Budget planner | Which upgrade will this transfer unlock and when? | Compare against holding, charge transfer penalties and show when the gap closes. Budget utility expires at the finale |
+| B · Form alert | Is performance changing fast enough to revise my forecast? | Separate team and driver effects. Show the confirming pace evidence, lead time and false alarms |
+| C · Portfolio risk | How much could I lose by stacking one team? | Compare two squads on shared draws including doubled points, downside and probability of winning. Offline single-squad diagnostics now exist |
+| D · Forecast explanations | Why did this estimate move after practice? | Preserve prior and revised estimates, explain component changes, log overrides and flag systematic shared misses |
+| E · Data downloads | Can I import this directly after FP2 or FP3? | One versioned CSV and JSON schema. Require identical expected next price, price probabilities and identifiers across cards and tables |
+| F · Saved-team changes | Does the latest release actually change my team? | Show added, dropped and unchanged decisions since the previous release, with UTC timestamps and a mobile view |
+
+Keep the core forecasts accessible. Treat $2 support and $5–6 pro as ideas until pricing and entitlements are approved. No new billing, alerts sent to users or production deployment. Keep product tests separate from forecast experiments.
+
+## Archived baseline
+
 Keep the ingestion adapters, seed history, member workspace and public releases. Replace one decision at a time behind a stable forecast contract. Master remains the comparison system. This branch has no new customer-facing endpoints, payment rules or scheduled publishing.
 
 ## Run locally
@@ -55,14 +74,14 @@ Classify survivors contiguously before race and sprint awards. Use unadjusted ru
 
 The paired test uses 2,000 simulations per race per variant and asserts identical retirement masks and qualifying order. Same confidence, grid rules and raw scores on both sides. Freeze history lookups, use a shared mechanical fraction of 0.5, no weather adjustment, and no event-specific historical overrides. Efficiency and reproducibility take priority over reconstructing unavailable inputs. On all 418 drivers, error went from 11.0624 to 10.6912 and signed bias from -1.247 to +0.676. Excluding the R7 fallback yields 10.8840 to 10.4965. The paired test is separate from published MAE.
 
-repair_trial.py adds the paired difference to raw once and retrains all candidates. The constructor proxy sums driver changes. It omits exact vote redistribution, revised tail probabilities and recalibration. This produced driver MAE 10.43 for split, but constructor MAE 16.03. Adaptive + reserve scored 5125.2, close to the unadjusted version. A full re-simulation must replace the proxy before launch.
+repair_trial.py adds the paired difference to raw once and retrains all candidates. The constructor proxy sums driver changes. It omits exact vote redistribution, revised tail probabilities and recalibration. This produced driver MAE 10.43 for split, but constructor MAE 16.03. Adaptive + reserve scored 5125.2, close to the unadjusted version. The new field replay supersedes this proxy for research. Its remaining omissions are in GUIDE.md.
 
 ## Fourteen-day target
 
 | Days | Deliverable | Acceptance |
 |---|---|---|
-| 1–2 | Archive contract, repaired simulation and manager harness | Current branch. Verify pinned inputs, scoring invariants, independent brute-force parity, no future-label leakage. |
-| 3–4 | Full draw replay and profile | Preserve draw-level driver/team covariance, event-time cutoffs and grid penalties. Record cold and warm runtimes for each phase. Cache unchanged features. |
+| 1–2 | Archive contract, repaired simulation and manager harness | Implemented. Verify pinned inputs, scoring invariants, independent brute-force parity, no future-label leakage. |
+| 3–4 | Full draw replay and profile | Shared draws, cutoffs, penalties and replay caching implemented. Profile the full live pipeline and cache upstream features next. |
 | 5–6 | Overtake volume, retirement hazards and vote probabilities | Test one change at a time. Score field totals, interval coverage, Brier and team residuals. Remove present-day history from retrospective loaders. |
 | 7–8 | Optimizer and products A, C | Roll chip states and actual seat transitions. Compare point paths against hold. Price the next feasible upgrade. Show downside against an alternative on the same draws. |
 | 9–10 | Products B, D | Separate driver and team form, require a confirming pace signal, explain disagreements and flag shared misses. Score delay and false alarms. |

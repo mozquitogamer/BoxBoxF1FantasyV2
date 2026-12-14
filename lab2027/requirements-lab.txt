@@ -1,0 +1,6 @@
+# Verified locally with Python 3.14.2
+numpy==2.4.0
+pandas==2.3.3
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
+pytest==9.0.3

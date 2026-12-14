@@ -1008,6 +1008,8 @@ def run_simulations(
     position_noise_mult: float = 1.0,
     dotd_overrides: dict | None = None,
     chaos_mult: float = 1.0,
+    *,
+    frozen_history: bool = False,
 ) -> dict:
     """Run Monte Carlo simulations and return aggregated results.
 
@@ -1016,6 +1018,7 @@ def run_simulations(
         fantasy_df: Fantasy points DataFrame with dnf_probability etc.
         n_sims: Number of simulations to run
         seed: Random seed for reproducibility
+        frozen_history: Disable live history lookups in retrospective experiments.
         is_sprint: Whether this is a sprint weekend
         calibration: Dict with noise_multiplier and bias_correction from
                      calibrate_confidence.py. If None, uses defaults.
@@ -1229,10 +1232,10 @@ def run_simulations(
         dnf_probs = np.minimum(dnf_probs, dnf_cap)
 
     # Load driver-specific overtake history from seed data
-    overtake_hist = load_overtake_history()
+    overtake_hist = {} if frozen_history else load_overtake_history()
     # Map abbreviations to full driver_ids for overtake lookup
     abbrev_to_id = {}
-    driver_info = load_drivers_info()
+    driver_info = {} if frozen_history else load_drivers_info()
     for did, info in driver_info.items():
         abbrev_to_id[info.get("abbreviation", did)] = did
     # Also try pred_df driver_id column directly
@@ -1243,7 +1246,8 @@ def run_simulations(
 
     # Per-driver mechanical share of DNFs — gates teammate correlation so only
     # shared mechanical failures (not a team-mate's crash) elevate the other car.
-    mech_shares = load_mechanical_shares(driver_id_list)
+    mech_shares = (np.full(n_drivers, 0.5) if frozen_history
+                   else load_mechanical_shares(driver_id_list))
 
     # Storage for all simulation results
     all_total_pts = np.zeros((n_sims, n_drivers))
@@ -1591,6 +1595,10 @@ def run_simulations(
             "all_quali_pts": all_quali_pts,
             "all_race_pts": all_race_pts,
             "all_quali_pos": all_quali_pos,
+            "all_grid_pos": all_grid_pos,
+            "all_race_pos": all_race_pos,
+            "all_overtakes": all_overtakes,
+            "all_sprint_pts": all_sprint_pts,
             "all_dnf": all_dnf,
             "all_dotd_idx": all_dotd_idx,
             "abbrevs": abbrevs,

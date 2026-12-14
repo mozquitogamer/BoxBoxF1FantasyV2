@@ -3,3 +3,9 @@
 /shared.csv
 /restarts.csv
 /__pycache__/
+/results/draws/
+/results/moves.csv
+/results/predictions.csv
+/results/portfolio.csv
+/results/profile_*.csv
+/trial/
