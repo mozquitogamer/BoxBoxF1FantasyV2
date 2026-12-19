@@ -333,10 +333,10 @@
       ]
     }
   ],
-  "last_updated": "2026-12-18T21:26:31Z",
-  "next_update": "2026-12-19T03:26:31Z",
+  "last_updated": "2026-12-19T03:11:32Z",
+  "next_update": "2026-12-19T09:11:32Z",
   "data_source": "Open-Meteo (open-meteo.com)",
-  "forecast_snapshot_id": "2026-12-18T21-26-31.896595Z",
-  "forecast_retrieved_at": "2026-12-18T21:26:31.896595+00:00",
-  "forecast_archive_path": "data/forecasts/weather/year2026/round25/2026-12-18T21-26-31.896595Z_open_meteo.json"
+  "forecast_snapshot_id": "2026-12-19T03-11-32.871514Z",
+  "forecast_retrieved_at": "2026-12-19T03:11:32.871514+00:00",
+  "forecast_archive_path": "data/forecasts/weather/year2026/round25/2026-12-19T03-11-32.871514Z_open_meteo.json"
 }
