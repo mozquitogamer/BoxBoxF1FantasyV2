@@ -9,3 +9,9 @@
 /results/portfolio.csv
 /results/profile_*.csv
 /trial/
+/runs/
+*.npz
+*.zip
+**/__pycache__/
+/.venv/
+/.pytest_cache/

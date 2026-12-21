@@ -1,3 +1,10 @@
+# BoxBox 2027 championship lab
+
+[Phase 12 setup and results](PHASE12.md) covers the offline 23-round replay.
+From the repository root run `python -B lab2027/run_season.py` after installing
+`lab2027/requirements-lab.txt`. Add `--all` for all 28 historical paths.
+The sections below describe earlier research. Partial starts are retired.
+
 # BoxBox 2027 research branch
 
 **Start with [the manual](GUIDE.md)** for the current replay, field definitions, a hand calculation and the run commands. See [the research log](LOG.md) for decisions and unresolved failures. The original experiments below remain the benchmark. The new replay lives in [results](results), including [round diagnostics](results/rounds.csv), [asset audit](results/asset_replay.csv), [forecast rankings](results/accuracy.csv) and [manager scores](results/seasons.csv). Rebuild the large files locally with the guide.

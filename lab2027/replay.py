@@ -32,13 +32,15 @@ def price_delta(frame,score):
     return np.clip(price + delta*np.where(price<18.5,2,1),3,34)-price
 
 
-def choose(price,score,utility,held,budget,free,reserve=0,drivers=FIVE,pairs=TWO):
+def choose(price,score,utility,held,budget,free,reserve=0,drivers=FIVE,pairs=TWO,triple=False):
     """Best legal lineup. Group driver sets by transfer count then use prefix maxima by cost."""
     changes = (~held[drivers]).sum(axis=1) if held.any() else np.zeros(len(drivers),int)
     cc = (~held[pairs]).sum(axis=1) if held.any() else np.zeros(len(pairs),int)
     dc = price[drivers].sum(1)
     available = budget-price[pairs].sum(1)
     ds = utility[drivers].sum(1)+score[drivers].max(1)
+    if triple:
+        ds += np.partition(score[drivers],-2,axis=1)[:,-2:].sum(1)
     cs = utility[pairs].sum(1)
     best = None
     for count in np.unique(changes):

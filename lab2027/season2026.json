@@ -1,0 +1,153 @@
+{
+  "season": 2026,
+  "rounds": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "start_tenths": 1000,
+  "files": {
+    "inputs/opening.csv": "4ac85b9fe6c3bf768f835b244ecbef235b69c6bce75d0ad028c9dc7bbfa21bd8",
+    "inputs/fix_forecasts.csv": "570565a1c2da4bb6c235e942a56a4a17377fb8830cdd12ea501d7bbccd89d457",
+    "inputs/constructors.csv": "fec385613bc51e549a4847817f746ed14c505bcdab037d353973b0d4a5e4404c",
+    "inputs/calendar.csv": "92ea83771ec74c489d228c381bf979e449d75047a086a46a601448e221dc9a67",
+    "inputs/post_quali.csv": "99c0cda9135b50bbe9bd474b2d8af46b84779dd1dceeb851aa5e42469e1c34b3",
+    "inputs/predictions.csv": "77b9af9b762b2bbf1a510050d7a39b99189607a2f7cf2952ea8de3bd9835f3d5",
+    "inputs/protection.csv": "8a5355e7b80b0121309921d5d0b940cb155e42cbd6becbeef1eb657db3c48cbb",
+    "inputs/settlements.csv": "a5ac7735fb0841c8c01dc6cefe6753e5c07d4b04c036c4268cb2e6ff041939c4"
+  },
+  "baseline": {
+    "Reserve/Control": {
+      "total": 5964,
+      "ledger_sha256": "c0ac19662e9d7c6d0b776372a32da0a6eb5a9a56240e91da8e370256019c2817"
+    },
+    "Reserve/Three": {
+      "total": 6032,
+      "ledger_sha256": "92525f3e7ffa3fa6646802ef8e4666f69a261923494a3214533707b341379808"
+    },
+    "Reserve/Five": {
+      "total": 5772,
+      "ledger_sha256": "7d02e86d03f4689e719b60e3bf056d6767ace60bef92f8c451b0ac1a24fdc52d"
+    },
+    "Reserve/Protect": {
+      "total": 5976,
+      "ledger_sha256": "e6c8422b111c6c44e9da6b766c3cbc64f7a819a7e2e662d550fa9b05034eba35"
+    },
+    "Reserve/Threshold": {
+      "total": 5789,
+      "ledger_sha256": "ba0116d0569071aad48caa2b00726678a7968ac9e2eae12ea9c30197dd24d376"
+    },
+    "Reserve/Patience": {
+      "total": 5686,
+      "ledger_sha256": "d840f7f82db7d41894a9121c556848d48af7ed6aedfad2b3714f2eb7a548c3e4"
+    },
+    "Reserve/Continuity": {
+      "total": 5618,
+      "ledger_sha256": "86b452266fce2df903eda792dedb6470bc111ca3a56363893cc2c025337011c5"
+    },
+    "Balanced/Control": {
+      "total": 6037,
+      "ledger_sha256": "5d65df1836be889b95536c7a8c29637e36a8245d0c630698d307142c354d8725"
+    },
+    "Balanced/Three": {
+      "total": 5735,
+      "ledger_sha256": "2f4caed0a054f593577c058df95f8acec8e94ff235d6b9e589e6458aa2dea552"
+    },
+    "Balanced/Five": {
+      "total": 5735,
+      "ledger_sha256": "f76d15331bc930915bfbb3a2e5f377562b4837567c95937fe8a5866e4353aac4"
+    },
+    "Balanced/Protect": {
+      "total": 5760,
+      "ledger_sha256": "1a269f80f3ebc31127455f1d9edfd954298c10bb81aa6564b89d4c57089bd28b"
+    },
+    "Balanced/Threshold": {
+      "total": 5954,
+      "ledger_sha256": "575eb7450e9a5f50578fb56aeeb2738c58dc99ce7e8cca46c5522ac9ab02756f"
+    },
+    "Balanced/Patience": {
+      "total": 5598,
+      "ledger_sha256": "eddb822ac8bc8c09296f839234f94a82dae49d7c8cbf06c7df308d26070d37e9"
+    },
+    "Balanced/Continuity": {
+      "total": 5963,
+      "ledger_sha256": "ccf9556fd203fd600213eeb0a9c73f391f6be64dd86d9bd48b749fd5b2dbb27d"
+    },
+    "Marginal/Control": {
+      "total": 5919,
+      "ledger_sha256": "4e28b76037435074f3f75032d691fd5200b92a62c89d497ea6f0297c0955a946"
+    },
+    "Marginal/Three": {
+      "total": 5934,
+      "ledger_sha256": "1f6d36b909d94bba4f127f460d2dfb148566303466e708099c89e052bffd984c"
+    },
+    "Marginal/Five": {
+      "total": 5815,
+      "ledger_sha256": "adfa70f4af5339147aaa35d6a7f49933809957fa62a600f652e3625505fdc15c"
+    },
+    "Marginal/Protect": {
+      "total": 5815,
+      "ledger_sha256": "64e186bba54d9862cab92068923a3dd6fa163c98db692a9e32bb2e18188f33e8"
+    },
+    "Marginal/Threshold": {
+      "total": 5890,
+      "ledger_sha256": "b0ed7449532292a3e895ac8cb426bf0b3ea00a54ca611e28be9fcc192c952011"
+    },
+    "Marginal/Patience": {
+      "total": 5893,
+      "ledger_sha256": "d915164d6e508a327d044bcb3d4db5e6c509d5c594f7f446a37e9782ca99604e"
+    },
+    "Marginal/Continuity": {
+      "total": 5825,
+      "ledger_sha256": "09b7b0245f0940e31c33f97ed3b8372c537c3a13b3f8bd8a9ef0c2cf8898cb1a"
+    },
+    "Veteran/Control": {
+      "total": 6091,
+      "ledger_sha256": "1325781374a1ffeeeaac34314cfe451bbf82487da8648999f0a214a594fbd0e7"
+    },
+    "Veteran/Three": {
+      "total": 5887,
+      "ledger_sha256": "0fcc898679adcc5b371f04c95387642395cb3de1dc86339aec7088a38b49544f"
+    },
+    "Veteran/Five": {
+      "total": 5964,
+      "ledger_sha256": "6980e94b4b17ac2c670972ede07e2549275177147f3168e7e4a1165af468df4c"
+    },
+    "Veteran/Protect": {
+      "total": 5964,
+      "ledger_sha256": "e77b58135abc137593fe3fcf70a955c6036186587c349607c51895f937a3c94d"
+    },
+    "Veteran/Threshold": {
+      "total": 5914,
+      "ledger_sha256": "9a750d5eac2ecff56e9d42031a10735b4d2b48ef6ca7bd0fe56e84b324a4a7d0"
+    },
+    "Veteran/Patience": {
+      "total": 5860,
+      "ledger_sha256": "858e3cf8c152781247545d8fbce33d7d45682c887402bc02dda66c1666884992"
+    },
+    "Veteran/Continuity": {
+      "total": 6030,
+      "ledger_sha256": "0bea0e27f940382bb8bdfc806686f0883081ae5d0e012930dd0b02957b950474"
+    }
+  }
+}
