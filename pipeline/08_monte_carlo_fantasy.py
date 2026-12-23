@@ -53,7 +53,9 @@ from config.settings import (
     GRID_SIZE,
     is_race_completed,
     race_name_for_round,
+    DOTD_PRIOR_VOTES,
     load_dotd_overrides,
+    load_dotd_winners,
     official_pitstop_history,
 )
 from config.track_classifications import (
@@ -749,6 +751,48 @@ def sample_positions(raw_scores: np.ndarray, noise_base: float,
     return positions
 
 
+def classified_positions(positions: np.ndarray, retired: np.ndarray) -> np.ndarray:
+    """Close up a 1-based running order behind retirements.
+
+    Survivors move up one place for every retired car ahead of them. Retired
+    cars keep the field-size sentinel used by the scoring step.
+    """
+    if not retired.any():
+        return positions
+    n = len(positions)
+    holes = np.zeros(n + 1, dtype=int)
+    holes[positions[retired]] = 1
+    finish = positions - holes.cumsum()[positions]
+    finish[retired] = n
+    return finish
+
+
+def sample_dotd_favourite(winner_idx: list[int | None], dnf_mask: np.ndarray,
+                          rng: np.random.Generator) -> int:
+    """Return a past Driver of the Day winner's index, or -1 for no fan-vote pick.
+
+    One draw from earlier winners plus DOTD_PRIOR_VOTES votes for the
+    position-based heuristic, so fan favourites gain weight as the season's
+    awards accumulate. Winners who retired or are not entered return -1.
+    """
+    if not winner_idx:
+        return -1
+    pick = int(rng.integers(0, len(winner_idx) + DOTD_PRIOR_VOTES))
+    if pick >= len(winner_idx):
+        return -1
+    idx = winner_idx[pick]
+    return -1 if idx is None or dnf_mask[idx] else idx
+
+
+def distribution_bins(pts: np.ndarray, n_bins: int = 20) -> list[float]:
+    """Mean of each equal-probability slice, worst to best.
+
+    A compact outline of the simulated scores. The site uses it to value No
+    Negative on outcomes instead of clamping the average.
+    """
+    return [round(float(b.mean()), 1) for b in np.array_split(np.sort(pts), n_bins)]
+
+
 def sample_overtakes(grid_positions: np.ndarray, race_positions: np.ndarray,
                      dnf_mask: np.ndarray, rng: np.random.Generator,
                      is_sprint: bool = False,
@@ -995,6 +1039,7 @@ def run_simulations(
     position_noise_mult: float = 1.0,
     dotd_overrides: dict | None = None,
     chaos_mult: float = 1.0,
+    dotd_winners: list[str] | None = None,
 ) -> dict:
     """Run Monte Carlo simulations and return aggregated results.
 
@@ -1006,6 +1051,8 @@ def run_simulations(
         is_sprint: Whether this is a sprint weekend
         calibration: Dict with noise_multiplier and bias_correction from
                      calibrate_confidence.py. If None, uses defaults.
+        dotd_winners: Driver codes that won Driver of the Day in earlier rounds.
+                      None or empty uses the position-based heuristic alone.
 
     Returns:
         Dict with per-driver simulation statistics
@@ -1081,14 +1128,19 @@ def run_simulations(
             print(f"  Manual DOTD overrides active: "
                   f"{ {pred_df['driver_id'].values[i]: p for i, p in dotd_force.items()} }")
 
+    # Earlier winners this season as sim indices (None = not entered this round).
+    index_by_code = {str(a).split("_")[0]: i for i, a in enumerate(abbrevs)}
+    dotd_winner_idx = [index_by_code.get(code) for code in (dotd_winners or [])]
+
     # Get raw model scores (or synthesize from positions if not available)
     if "predicted_quali_raw" in pred_df.columns:
         quali_raw = pred_df["predicted_quali_raw"].values.astype(float)
         race_raw = pred_df["predicted_race_raw"].values.astype(float)
     else:
         # Older format: synthesize continuous scores from discrete positions
-        quali_raw = pred_df["predicted_quali_position"].values.astype(float)
-        race_raw = pred_df["predicted_race_position"].values.astype(float)
+        # (negated: sample_positions ranks the highest score first)
+        quali_raw = -pred_df["predicted_quali_position"].values.astype(float)
+        race_raw = -pred_df["predicted_race_position"].values.astype(float)
 
     # Z-score normalize raw scores, preserving performance gaps.
     # Unlike quantile transform (which destroys gaps by mapping to uniform spacing),
@@ -1327,11 +1379,13 @@ def run_simulations(
             constructor_ids=constructors, team_shocks=race_team_shocks,
             asset_noise_multipliers=asset_noise_multipliers,
         )
-        # DNF drivers get position = grid_size (last)
-        race_positions[dnf_mask] = GRID_SIZE
+        # Survivors inherit the places of retired cars. Those places count for
+        # finishing points and places gained, but are not on-track overtakes.
+        running_order = race_positions
+        race_positions = classified_positions(running_order, dnf_mask)
 
         # 4. Sample overtakes (use driver-specific history when available)
-        overtakes = sample_overtakes(grid_positions, race_positions, dnf_mask, rng,
+        overtakes = sample_overtakes(grid_positions, running_order, dnf_mask, rng,
                                      driver_ids=driver_id_list, overtake_history=overtake_hist,
                                      overtake_mult=overtake_mult)
         # Retirees keep the overtakes they made before retiring (sample_overtakes
@@ -1347,6 +1401,10 @@ def run_simulations(
         # 5. Sample fastest lap & DOTD
         fl_idx = sample_fastest_lap(race_positions, dnf_mask, rng)
         dotd_idx = sample_dotd(race_positions, grid_positions, dnf_mask, rng)
+        # Fan-vote prior from this season's earlier winners.
+        favourite = sample_dotd_favourite(dotd_winner_idx, dnf_mask, rng)
+        if favourite >= 0:
+            dotd_idx = favourite
         # Manual DOTD override: force the favoured driver at the set probability
         # (only when they finished — a DNF can't win DOTD).
         for ov_idx, ov_prob in dotd_force.items():
@@ -1376,11 +1434,12 @@ def run_simulations(
                                                 team_shocks=sprint_team_shocks,
                                                 asset_noise_multipliers=asset_noise_multipliers)
             sprint_dnf_mask = rng.random(n_drivers) < (dnf_probs * 0.5)  # Lower DNF in sprint
-            sprint_positions[sprint_dnf_mask] = GRID_SIZE
+            sprint_order = sprint_positions
+            sprint_positions = classified_positions(sprint_order, sprint_dnf_mask)
             # Sprint grid: fixed actual (post-SQ) or this sim's sampled quali (pre-SQ)
             sprint_grid_for_sim = sprint_grid_actual if sprint_grid_actual is not None else quali_positions
             sprint_overtakes = sample_overtakes(
-                sprint_grid_for_sim, sprint_positions, sprint_dnf_mask, rng, is_sprint=True,
+                sprint_grid_for_sim, sprint_order, sprint_dnf_mask, rng, is_sprint=True,
                 driver_ids=driver_id_list, overtake_history=overtake_hist,
                 overtake_mult=overtake_mult
             )
@@ -1485,6 +1544,7 @@ def run_simulations(
             "mc_total_p25": round(float(np.percentile(pts, 25)), 1),
             "mc_total_p75": round(float(np.percentile(pts, 75)), 1),
             "mc_total_p95": round(float(np.percentile(pts, 95)), 1),
+            "mc_total_bins": distribution_bins(pts),
             "mc_total_min": round(float(pts.min()), 1),
             "mc_total_max": round(float(pts.max()), 1),
             # Component breakdowns
@@ -1722,6 +1782,7 @@ def aggregate_constructors(driver_results: list[dict], drivers_info: dict,
             combined_p25 = float(np.percentile(constructor_pts, 25))
             combined_p75 = float(np.percentile(constructor_pts, 75))
             combined_p95 = float(np.percentile(constructor_pts, 95))
+            combined_bins = distribution_bins(constructor_pts)
             # Mean quali teamwork bonus, tracked directly per sim (C6). The old
             # subtraction method was contaminated by the per-sim DOTD removal.
             avg_quali_bonus = float(quali_bonus_arr.mean())
@@ -1765,6 +1826,7 @@ def aggregate_constructors(driver_results: list[dict], drivers_info: dict,
             combined_p25 = combined_mean - 0.675 * combined_std
             combined_p75 = combined_mean + 0.675 * combined_std
             combined_p95 = combined_mean + 1.65 * combined_std
+            combined_bins = None
             avg_quali_bonus = quali_bonus_est
             avg_pit_stop_pts = 0.0
             avg_dnf_prob = (d1.get("mc_dnf_rate", 0.02) + d2.get("mc_dnf_rate", 0.02)) / 2
@@ -1780,6 +1842,7 @@ def aggregate_constructors(driver_results: list[dict], drivers_info: dict,
             "mc_total_p25": round(combined_p25, 1),
             "mc_total_p75": round(combined_p75, 1),
             "mc_total_p95": round(combined_p95, 1),
+            "mc_total_bins": combined_bins,
             "mc_pit_stop_pts": round(avg_pit_stop_pts, 1),
             "mc_dnf_prob": round(avg_dnf_prob, 3),
             "mc_value_score": round(combined_mean / c_price, 2) if c_price > 0 else 0.0,
@@ -2037,6 +2100,7 @@ def main() -> None:
 
     # Manual per-round DOTD overrides (judgment calls for fan-vote favourites).
     dotd_overrides = load_dotd_overrides(args.round)
+    dotd_winners = load_dotd_winners(args.round)
 
     # Run simulations
     results = run_simulations(
@@ -2050,6 +2114,7 @@ def main() -> None:
         overtake_mult=ot_mult,
         position_noise_mult=pos_noise_mult,
         dotd_overrides=dotd_overrides,
+        dotd_winners=dotd_winners,
         chaos_mult=chaos_mult,
     )
 
@@ -2079,7 +2144,8 @@ def main() -> None:
             {'seed': args.seed, 'n_simulations': args.simulations, 'is_sprint': is_sprint,
              'calibration': calibration, 'weather': weather, 'overtake_multiplier': ot_mult,
              'position_noise_multiplier': pos_noise_mult, 'chaos_multiplier': chaos_mult,
-             'dotd_overrides': dotd_overrides, 'driver_prices': driver_prices,
+             'dotd_overrides': dotd_overrides, 'dotd_winners': dotd_winners,
+             'driver_prices': driver_prices,
              'constructor_prices': constructor_prices, 'drivers': drivers_info,
              'constructors': constructors_info, 'pitstop_priors': pitstop_priors,
              'banked_quali': banked_quali,

@@ -90,7 +90,7 @@ store.save(3, { force: true }).then(async () => {
     assert.equal(requests[0].body.team_slot, 3);
     assert.equal(requests[0].body.slot, 3);
     assert.equal(requests[0].body.bank_millions, 7.5);
-    assert.equal(requests[0].body.season, 2026);
+    assert.equal(requests[0].body.season, null, 'the server supplies the season when the page does not know it');
     assert.equal(requests[0].body.round, null);
     assert.equal(canonicalSnapshot(store.getTeam(3)).team_slot, 3);
     assert.equal(store.pullFromMemory(3, { getSnapshot: () => { throw new Error('incomplete lineup'); } }), null);

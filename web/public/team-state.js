@@ -120,8 +120,7 @@
                 }
             });
             candidates.forEach((values, key) => {
-                const current = values.find(candidate => candidate.season === 2026)
-                    || values.filter(candidate => candidate.season !== null).sort((left, right) => right.season - left.season)[0]
+                const current = values.filter(candidate => candidate.season !== null).sort((left, right) => right.season - left.season)[0]
                     || values[0];
                 assign(key, current.value);
             });
@@ -130,7 +129,7 @@
         if (!chips || typeof chips !== 'object') return normalized;
         const seasonKeys = Object.keys(chips).filter(key => /^\d{4}$/.test(key));
         if (seasonKeys.length === Object.keys(chips).length && seasonKeys.length) {
-            const season = chips['2026'] || chips[seasonKeys.sort((left, right) => Number(right) - Number(left))[0]];
+            const season = chips[seasonKeys.sort((left, right) => Number(right) - Number(left))[0]];
             return normalizeChips(season);
         }
         if (chips.chip_code || chips.code || chips.key) {
@@ -315,7 +314,8 @@
                 ...snapshotForTeam(team, extra),
                 team_slot: slot,
                 slot,
-                season: numberOr(extra.season, 2026),
+                // The server fills in the current season when the page does not know it.
+                season: numberOr(extra.season ?? root?.BoxBoxTeamMemory?.currentSeason?.(), null),
                 round: numberOr(extra.round ?? root?.BoxBoxTeamMemory?.currentRound?.(), null),
                 ...(extra.action === 'rename' ? { name: extra.name } : {}),
             };

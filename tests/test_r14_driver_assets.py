@@ -69,7 +69,7 @@ def test_asset_context_preserves_model_identity_and_marks_uncertainty():
     assert tsunoda["asset_legacy_ids"] == ["TSU"]
 
 
-def test_r17_return_restores_seats_without_erasing_tsunoda_history():
+def test_r17_return_restores_seats_without_erasing_tsunoda_history(prices_after):
     r16 = {row["asset_id"]: row for row in active_driver_assets(16)}
     r17 = {row["asset_id"]: row for row in active_driver_assets(17)}
     r18 = {row["asset_id"]: row for row in active_driver_assets(18)}
@@ -84,7 +84,7 @@ def test_r17_return_restores_seats_without_erasing_tsunoda_history():
     assert r17["LAW"]["mc_noise_multiplier"] > 1
     assert active_constructor_driver_assets(17)["racing_bulls"] == ["LIN", "LAW"]
 
-    r17_prices, _ = load_fantasy_price_maps(round_num=17)
+    r17_prices, _ = load_fantasy_price_maps(prices_after(16), round_num=17)
     assert r17_prices["HAD"] == 14.5  # Confirmed live Fantasy price
     assert r17_prices["LAW"] == 9.7  # R16 Racing Bulls seat price
     assert "TSU_RACING_BULLS" not in r17_prices

@@ -54,6 +54,8 @@ Until the private database and magic-link accounts are live, Ko-fi itself is the
 
 Migration `005_pit_wall_three_team_workspace.sql` extends the existing membership schema after migrations `001_memberships.sql`, `002_f1_team_sync.sql`, `003_security_hardening.sql`, and `004_beat_v13_entries.sql`. It is additive: existing members keep their current default team as stable Team 1, and legacy save calls remain compatible.
 
+Migration `007_season_rollover.sql` raises the round limit from 24 to 30, because internal round numbers keep cancelled races. Apply it in the Supabase SQL editor after 006. It changes no rows and is safe to rerun.
+
 Each member has three stable slots:
 
 - Team 1, Team 2, and Team 3 can each have an independent name, lineup, source, finances, chip ledger, and weekly history.

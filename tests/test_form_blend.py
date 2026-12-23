@@ -5,7 +5,7 @@ import pytest
 from pipeline.form_blend import FORM_BLEND_TUNABLES, apply_form_blend, recency_form
 
 
-def _ewm(values, hl=3.0):
+def _ewm(values, hl=FORM_BLEND_TUNABLES["half_life_rounds"]):
     n = len(values)
     w = [0.5 ** ((n - 1 - i) / hl) for i in range(n)]
     return sum(a * b for a, b in zip(w, values)) / sum(w)
@@ -33,7 +33,8 @@ def _payload():
     return {"drivers": [
         {"driver_id": "AAA", "constructor": "red", "current_price": 20.0, "expected_points": 40.0,
          "projected_points": 45.0, "expected_points_race": 32.0, "mc_total_mean": 40.0, "mc_total_median": 42.0,
-         "mc_total_p5": 5.0, "mc_total_p95": 70.0, "mc_race_pts_mean": 32.0},
+         "mc_total_p5": 5.0, "mc_total_p95": 70.0, "mc_race_pts_mean": 32.0,
+         "mc_total_bins": [5.0, 75.0]},
         {"driver_id": "LAW_RED_BULL", "asset_legacy_ids": ["LAW"], "constructor": "red", "current_price": 10.0,
          "expected_points": 10.0, "mc_total_mean": 10.0},
         {"driver_id": "NEW", "constructor": "blue", "current_price": 5.0, "expected_points": 1.0, "mc_total_mean": 1.0},
@@ -57,6 +58,7 @@ def test_blend_math_and_distribution_shift(dirs):
     assert a["mc_total_mean"] == a["expected_points"]
     assert a["mc_total_p5"] == pytest.approx(5.0 + delta, abs=0.051)
     assert a["mc_total_p95"] == pytest.approx(70.0 + delta, abs=0.051)
+    assert a["mc_total_bins"] == pytest.approx([5.0 + delta, 75.0 + delta], abs=0.051)
     assert a["expected_points_race"] == pytest.approx(32.0 + delta, abs=0.051)
     assert a["projected_points"] == 45.0  # deterministic scenario untouched
     assert a["expected_points_model"] == 40.0 and a["form_points"] == round(form, 1)

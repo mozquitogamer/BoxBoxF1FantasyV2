@@ -377,7 +377,15 @@ try {
   if (normal.boostedDriverId !== 'A') fail('scoreTeamPicks picked the wrong boost target');
   if (normal.expected !== 65) fail(`scoreTeamPicks normal total mismatch: ${normal.expected}`);
   if (triple.expected !== 95 || triple.secondBoostedDriverId !== 'B') fail('scoreTeamPicks 3x total/secondary mismatch');
-  if (normal.floor !== 12 || normal.ceiling !== 125) fail('scoreTeamPicks CI totals mismatch');
+  // 65 less/plus the root sum of squares of each pick's distance to P5/P95.
+  if (Math.abs(normal.floor - 30.81) > 0.01 || Math.abs(normal.ceiling - 107.43) > 0.01) {
+    fail(`scoreTeamPicks team range mismatch: ${normal.floor} to ${normal.ceiling}`);
+  }
+  const unrelated = S.scoreTeamPicks([{ ...drivers[0], constructor: 'other' }, drivers[1]], cons, 'none');
+  const ownTeam = S.scoreTeamPicks([{ ...drivers[0], constructor: 'C' }, drivers[1]], cons, 'none');
+  if (!(ownTeam.floor < unrelated.floor && ownTeam.ceiling > unrelated.ceiling)) {
+    fail('holding a driver and his constructor must widen the team range');
+  }
 } catch (e) {
   fail('scoreTeamPicks threw: ' + e.message);
 }
@@ -396,12 +404,19 @@ try {
   const risk = scoring.scoreTeamPicks(drivers, constructors, 'none', 'risk_adjusted');
   const triple = scoring.scoreTeamPicks(drivers, constructors, '3x_boost', 'projected');
   const protectedFloor = scoring.scoreTeamPicks(drivers, constructors, 'no_negative', 'projected');
-  if (projected.expected !== 75 || projected.floor !== -15 || projected.ceiling !== 122 || projected.boostedDriverId !== 'A') {
+  if (projected.expected !== 75 || Math.abs(projected.floor - 3.47) > 0.01 || Math.abs(projected.ceiling - 106.03) > 0.01 || projected.boostedDriverId !== 'A') {
     fail('projected team scoring or interval totals changed');
   }
   if (risk.expected !== 49 || risk.boostedDriverId !== 'B') fail('risk-adjusted boost target changed');
   if (triple.expected !== 115 || triple.secondBoostedDriverId !== 'B') fail('3x Boost targets changed');
-  if (protectedFloor.floor !== 0) fail('No Negative did not protect the interval floor');
+  if (protectedFloor.floor < projected.floor) fail('No Negative did not protect the interval floor');
+
+  // Half the simulated races lose 20, so No Negative is worth 10 on every basis.
+  const risky = { driver_id: 'R', projected_points: 25, expected_points: 10, mc_total_bins: [-20, 40] };
+  if (scoring.adjustedBasisPoints(risky, 'no_negative', 'risk_adjusted') !== 20) fail('No Negative ignored simulated losses');
+  if (scoring.adjustedBasisPoints(risky, 'no_negative', 'projected') !== 35) fail('No Negative gain changed with the basis');
+  if (scoring.adjustedBasisPoints(risky, 'none', 'risk_adjusted') !== 10) fail('No Negative leaked into a normal lineup');
+  if (scoring.noNegativePoints({ expected_points: -4 }, -4) !== 0) fail('older forecasts must still clamp the average');
 } catch (e) {
   fail('optimizer scoring module threw: ' + e.message);
 }

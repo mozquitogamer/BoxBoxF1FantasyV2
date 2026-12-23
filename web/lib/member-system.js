@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const { CURRENT_SEASON } = require('./season');
 
 const DEFAULT_SITE_ORIGIN = 'https://boxboxf1fantasy.com';
 const ACCESS_COOKIE = '__Host-boxbox_member_access';
@@ -403,11 +404,11 @@ async function getMemberDashboard(session) {
             { accessToken: session.accessToken },
         ).catch(error => (isMissingTable(error) ? [] : Promise.reject(error)));
         try {
-            // The workspace currently targets the 2026 season. Filtering here
-            // prevents an older season's duplicate chip code from masking the
-            // current ledger in clients that index by chip_code.
+            // Filtering to the current season prevents an older season's
+            // duplicate chip code from masking the current ledger in clients
+            // that index by chip_code.
             team.chips = await restRequest(
-                `member_chips?team_id=eq.${encodeURIComponent(team.id)}&season=eq.2026&select=season,chip_code,status,available,used_round,updated_at&order=chip_code.asc`,
+                `member_chips?team_id=eq.${encodeURIComponent(team.id)}&season=eq.${CURRENT_SEASON}&select=season,chip_code,status,available,used_round,updated_at&order=chip_code.asc`,
                 { accessToken: session.accessToken },
             );
         } catch (error) {
@@ -419,7 +420,7 @@ async function getMemberDashboard(session) {
                 );
                 team.chips = (legacyChips || []).map(chip => ({
                     ...chip,
-                    season: 2026,
+                    season: CURRENT_SEASON,
                     status: chip.available === true ? 'available' : chip.available === false ? 'used' : 'unknown',
                 }));
             } else throw error;

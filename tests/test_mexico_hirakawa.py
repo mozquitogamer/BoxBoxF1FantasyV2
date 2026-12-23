@@ -6,7 +6,7 @@ from config.driver_assets import active_driver_assets, active_constructor_driver
 from config.fantasy_prices import load_fantasy_price_maps
 
 
-def test_hirakawa_keeps_mexico_results_and_camara_takes_the_brazil_seat():
+def test_hirakawa_keeps_mexico_results_and_camara_takes_the_brazil_seat(prices_after):
     mexico = {row['asset_id']: row for row in active_driver_assets(21)}
     assert len(mexico) == 22
     assert 'OCO' not in mexico
@@ -20,11 +20,11 @@ def test_hirakawa_keeps_mexico_results_and_camara_takes_the_brazil_seat():
     for round_num, year in [(20, 2026), (21, 2025)]:
         roster = {row['asset_id'] for row in active_driver_assets(round_num, year)}
         assert 'OCO' in roster and 'HIR_HAAS' not in roster
-    prices, _ = load_fantasy_price_maps(round_num=21)
+    prices, _ = load_fantasy_price_maps(prices_after(20), round_num=21)
     assert prices['HIR_HAAS'] == 6.0 and 'OCO' not in prices
     for round_num in [22, 25]:
-        future, _ = load_fantasy_price_maps(round_num=round_num)
-        assert future['CAM'] == 6.0 and 'OCO' not in future and 'HIR_HAAS' not in future
+        future, _ = load_fantasy_price_maps(prices_after(21), round_num=round_num)
+        assert future['CAM'] == {22: 6.0, 25: 4.2}[round_num] and 'OCO' not in future and 'HIR_HAAS' not in future
         assert set(active_constructor_driver_assets(round_num)['haas']) == {'BEA', 'CAM'}
 
 

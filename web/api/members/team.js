@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const { CURRENT_SEASON, MAX_ROUND } = require('../../lib/season');
 
 const {
     getMemberConfig,
@@ -126,7 +127,7 @@ function queryParam(req, name) {
 
 function normalizeRound(value) {
     const round = Number(value);
-    return Number.isInteger(round) && round >= 1 && round <= 24 ? round : null;
+    return Number.isInteger(round) && round >= 1 && round <= MAX_ROUND ? round : null;
 }
 
 function normalizeOptionalRound(value) {
@@ -474,9 +475,9 @@ module.exports = async function team(req, res) {
         const freeTransfers = Number(body.free_transfers);
         const chipInput = body.chips ?? body.chip_status ?? body.chip_ledger;
         const chips = chipInput === undefined ? null : normalizeChips(chipInput);
-        const season = Number(body.season || 2026);
+        const season = Number(body.season || CURRENT_SEASON);
         const round = normalizeOptionalRound(body.round);
-        if (!Number.isInteger(season) || season < 2020 || season > 2026) {
+        if (!Number.isInteger(season) || season < 2020 || season > CURRENT_SEASON + 1) {
             return res.status(400).json({ ok: false, message: 'The requested season is not supported.' });
         }
         if ((squadValue !== null && !Number.isFinite(squadValue))
@@ -502,7 +503,7 @@ module.exports = async function team(req, res) {
                 p_free_transfers: freeTransfers,
                 p_assets: assets,
                 p_chips: chips,
-                p_season: Number.isInteger(season) ? season : 2026,
+                p_season: season,
                 p_round: round,
                 p_is_primary: shouldMarkPrimary(body),
             },

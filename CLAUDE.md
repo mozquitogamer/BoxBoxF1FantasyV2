@@ -124,6 +124,8 @@ Callsites that apply this mapping:
 
 **Drivers:** Qualifying position pts + race position pts + positions gained/lost + overtakes (+1 each) + fastest lap probability (10pts) + DOTD probability (10pts) - DNF risk (-20pts). Sprint weekends add the sprint RACE only (position pts + gains/losses + overtakes + sprint FL); **sprint qualifying scores no points in official F1 Fantasy** — the sprint-quali position is used only as the sprint grid for positions-gained. Sprint DNF probability is half the race DNF prob (07 and the MC agree on `×0.5`). 2026 quali segments: Q3 = top 10, Q2 = P11-16, Q1 = P17-22 (Q2 cutoff is 16).
 
+**DOTD fan-vote prior:** `settings.load_dotd_winners()` reads this season's earlier winners from `dotd_winners.json`. 07 and 08 both count each as one vote against `DOTD_PRIOR_VOTES` (8) for the position heuristic. Manual overrides still win.
+
 **DOTD overrides (`data/seed/dotd_overrides.json`):** optional manual per-round DOTD probability for fan-vote favourites the heuristic can't see (e.g. home heroes). Keyed `{round: {jolpica_driver_id: prob}}`, loaded by `settings.load_dotd_overrides()`. Applied in BOTH `07` (displayed DOTD %) AND `08` MC (forces the driver as DOTD per-sim at that prob — which is what moves the displayed points, since export uses the MC mean). Constructor scoring still excludes DOTD. Remove the round entry to revert.
 
 **Constructors:** Sum of both drivers' qualifying + race pts (excl DOTD) + qualifying teamwork bonus (Both Q3=+10, ..., Neither Q2=-1) + expected pit stop points (analytical CDF over scoring brackets) - DNF impact. Constructor scoring uses **base driver scores only** — never boosted/multiplied values.
@@ -140,6 +142,8 @@ Callsites that apply this mapping:
 - **Cause-gated teammate correlation** (`load_mechanical_shares`): `TEAM_DNF_CORRELATION` (0.22) fires scaled by the DNF-ing car's **mechanical share** (roll_mech/roll_dnf per driver) — a team-mate's solo crash no longer elevates the other car, only shared car/PU failures do. Cause labels from 2022 raw + the hand-curated `data/seed/dnf_causes_2026.json` (Jolpica/FastF1 give only generic "Retired" for 2024+). 0.22 × the ~0.68 field mechanical share preserves the validated ~0.198 empirical teammate conditional.
 
 Constructors simulated per-iteration: sum both drivers' simulated points (with exact per-sim DOTD subtraction) + qualifying bonus + sampled pit stop points. Constructor output includes P5/P25/P75/P95 percentiles.
+
+**Finishing order and outcome bins:** `classified_positions()` moves survivors up behind retired cars; inherited places count for finishing points and places gained, not overtakes. `mc_total_bins` (means of 20 equal slices, exported per pick) lets `web/public/optimizer-scoring.js` value No Negative on simulated outcomes. Retirement risk falls back to the tracked `web/public/data/actual_round{N}.json` files because `data/predictions/` is not in git.
 
 **Weather widener (Level 3 Option B, added 2026-05-25):** `MC_WEATHER_TUNABLES` block at the top of the script reads `web/public/data/weather.json` and resolves rain risk + race-session air temp to:
 - Position noise multiplier (1.0× NONE → 1.7× HIGH rain)
@@ -201,6 +205,10 @@ the required data is pending. Preview command order with
 `run_weekend.py --dry-run` or check live session timing with
 `auto_weekend.py --plan`. The [operations guide](docs/OPERATIONS_GUIDE.md)
 includes the [manual publishing checklist](docs/OPERATIONS_GUIDE.md#manual-publishing-checklist).
+
+## Season Rollover
+
+Change `CURRENT_SEASON` in both `config/settings.py` and `web/lib/season.js`; `web/tests/season.test.js` fails while they differ. Member saves accept the current and next season.
 
 ## Seed Data Updates
 

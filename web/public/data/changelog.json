@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "date": "2026-12-23",
+      "title": "Race simulations and optimizer updated for 2027",
+      "tags": [
+        "model",
+        "fix"
+      ],
+      "body": [
+        "When a simulated car retires, every driver behind now moves up a place. Previously the retired car's finishing position stayed empty, so most forecasts came out slightly low.",
+        "Forecasts now use results from across the season instead of mainly the last few races. Retirement risk also takes each team's record into account, and Driver of the Day odds reflect earlier fan votes.",
+        "In a replay of rounds 7 to 25, the average driver forecast missed by 10.4 points, compared with 11.1 for the forecasts published during the season. The settings were chosen on those same races, so 2027 results will be the real test.",
+        "In the optimizer, No Negative is now valued on simulated bad races instead of the average score, and team floors and ceilings no longer assume every pick has its worst or best day together."
+      ]
+    },
+    {
       "date": "2026-11-07",
       "title": "V13 now refreshes with every simulation; history recalculated",
       "tags": [

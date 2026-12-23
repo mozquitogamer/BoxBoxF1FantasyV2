@@ -116,7 +116,8 @@ test('signup initializes on existing static pages without the newer panel marker
     const engagement = fs.readFileSync(path.join(__dirname, '../public/engagement.js'), 'utf8')
         .split('/* Site-wide access hub.')[0];
     const handlers = {};
-    const form = { addEventListener: (name, handler) => { handlers[name] = handler; }, querySelector: () => ({}) };
+    const form = { addEventListener: (name, handler) => { handlers[name] = handler; }, querySelector: () => ({ setAttribute() {} }),
+        elements: { consent: {} } };
     const panel = { hidden: true, querySelector: selector => selector === '.email-updates-form' ? form : {} };
     const context = {
         console, URLSearchParams,

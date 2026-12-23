@@ -179,6 +179,11 @@ def test_new_practice_sq_qualifying_and_weather_evidence_is_required(tmp_path, m
     payload['final_fix']['qualifying_locked'] = True
     save()
     automatic.validate_forecast(event, started)
+    save(weather={'round': 19, 'last_updated': (started - timedelta(hours=6)).isoformat()})
+    automatic.validate_forecast(event, started)  # reused during a weather service outage
+    save(weather={'round': 19, 'last_updated': (started - timedelta(hours=25)).isoformat()})
+    with pytest.raises(ValueError, match='weather'):
+        automatic.validate_forecast(event, started)
     save(weather={'round': 20, 'last_updated': started.isoformat()})
     with pytest.raises(ValueError, match='weather'):
         automatic.validate_forecast(event, started)

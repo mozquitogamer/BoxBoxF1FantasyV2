@@ -74,7 +74,8 @@ def reforecast_round(round_num: int, n_sims: int, seed: int) -> tuple[dict, dict
     """
     import pandas as pd
     from config.settings import (PREDICTIONS_DIR, SPRINT_ROUNDS_2026,
-                                 race_name_for_round, load_dotd_overrides)
+                                 race_name_for_round, load_dotd_overrides,
+                                 load_dotd_winners)
     from config.track_classifications import (get_circuit_id_from_race_name,
                                              overtake_multiplier, position_noise_multiplier)
 
@@ -103,6 +104,7 @@ def reforecast_round(round_num: int, n_sims: int, seed: int) -> tuple[dict, dict
         overtake_mult=overtake_multiplier(circuit_id),
         position_noise_mult=position_noise_multiplier(circuit_id),
         dotd_overrides=load_dotd_overrides(round_num),
+        dotd_winners=load_dotd_winners(round_num),
         chaos_mult=f08.compute_chaos_noise_mult(circuit_id, is_sprint),
     )
     cons = f08.aggregate_constructors(
