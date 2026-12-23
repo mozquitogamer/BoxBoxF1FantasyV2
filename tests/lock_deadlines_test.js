@@ -44,5 +44,8 @@ const deadlinePage = fs.readFileSync(path.join(web, 'tools/f1-fantasy-deadline/i
 assert.match(deadlinePage, /October 24, 2026 21:00 UTC/);
 assert.doesNotMatch(deadlinePage, /October 23, 2026 21:30 UTC/);
 const austinPage = fs.readFileSync(path.join(web, 'picks/united-states-gp-2026/index.html'), 'utf8');
-assert.match(austinPage, /Team lock:<\/strong> October 24, 2026 21:00 UTC/);
+// The page drops its deadline once it becomes a results review.
+if (!/Results &amp; Review/.test(austinPage)) {
+  assert.match(austinPage, /Team lock:<\/strong> October 24, 2026 21:00 UTC/);
+}
 console.log('PASS: official remaining-round deadlines, Austin countdown rollover, local time and static pages.');

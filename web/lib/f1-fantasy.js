@@ -1,5 +1,7 @@
 'use strict';
 
+const { CURRENT_SEASON } = require('./season');
+
 const DEFAULT_ORIGIN = 'https://fantasy.formula1.com';
 const DEFAULT_LEAGUE_ID = 160604;
 const DEFAULT_LEAGUE_TYPE = 'public';
@@ -430,7 +432,7 @@ function extractSnapshot(payload, link, round, rosterPayload = null) {
     return {
         user_id: link.user_id,
         official_team_id: link.official_team_id,
-        season: 2026,
+        season: CURRENT_SEASON,
         round,
         team_slot: link.team_slot,
         official_team_name: link.official_team_name,

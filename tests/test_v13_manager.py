@@ -1,8 +1,12 @@
 from datetime import datetime
 import json
 
+import pytest
+
 from pipeline import build_v13_manager as v13
 from pipeline import publish_v13_decision as publish
+
+pytestmark = pytest.mark.usefixtures("uncorrected_v13_history")
 
 
 def test_v13_replay_preserves_full_season_score_and_provenance() -> None:

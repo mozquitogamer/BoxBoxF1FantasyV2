@@ -222,6 +222,25 @@ def race_name_for_round(round_num: int, year: int = CURRENT_SEASON) -> str:
     return ""
 
 
+# Driver of the Day is a fan vote, and the same favourites win repeatedly. Each
+# award this season counts as one vote against this many for the position-based
+# heuristic. Walk-forward on 2026 R7-R25: log loss 2.68 -> 1.96.
+DOTD_PRIOR_VOTES = 8
+
+
+def load_dotd_winners(before_round: int) -> list[str]:
+    """Return the driver codes that won Driver of the Day before a round this season."""
+    import json
+    try:
+        with open(SEED_DIR / "dotd_winners.json", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if data.get("season") != CURRENT_SEASON:
+        return []
+    return [code for rnd, code in data.get("winners", {}).items() if int(rnd) < before_round and code]
+
+
 def load_dotd_overrides(round_num: int) -> dict:
     """Return manual Driver-of-the-Day probability overrides for a round.
 

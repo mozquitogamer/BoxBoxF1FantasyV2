@@ -34,11 +34,14 @@ from config.settings import (
     PREDICTIONS_DIR,
     JOLPICA_MODEL_ROWS_DIR,
     SEED_DIR,
+    WEB_DATA_DIR,
     SPRINT_ROUNDS_2026,
     CANCELLED_ROUNDS_2026,
     is_race_completed,
     race_name_for_round,
+    DOTD_PRIOR_VOTES,
     load_dotd_overrides,
+    load_dotd_winners,
     official_pitstop_expected,
 )
 from config.track_classifications import (
@@ -118,18 +121,20 @@ def calculate_risk_ratings(predictions: pd.DataFrame) -> dict[str, float]:
 
     # Load actual 2026 DNF data from completed rounds
     season_dnfs = {}  # driver_id (full) -> [dnf_count, races_completed]
-    actuals_dir = PREDICTIONS_DIR
-    for rd in actuals_dir.iterdir():
-        if not rd.is_dir() or not rd.name.startswith("round"):
-            continue
-        # Try both file names (actual_fantasy_points.json is the primary format)
-        act_file = rd / "actual_fantasy_points.json"
+    team_dnfs = {}  # constructor_id -> [dnf_count, car_races_completed]
+    # The published copies in web/public/data are tracked in git. data/predictions
+    # is not, so a cloud run with an expired cache used to lose the season's
+    # retirements and give most drivers the same default risk (R22 and R24, 2026).
+    for rnd in range(1, 31):
+        act_file = PREDICTIONS_DIR / f"round{rnd}" / "actual_fantasy_points.json"
         if not act_file.exists():
-            act_file = rd / "actual_results.json"
+            act_file = WEB_DATA_DIR / f"actual_round{rnd}.json"
         if act_file.exists():
             try:
                 with open(act_file) as f:
                     act_data = json.load(f)
+                if act_data.get("season", CURRENT_SEASON) != CURRENT_SEASON:
+                    continue
                 for d in act_data.get("drivers", []):
                     raw_id = d.get("driver_id", "")
                     if not raw_id:
@@ -144,8 +149,11 @@ def calculate_risk_ratings(predictions: pd.DataFrame) -> dict[str, float]:
                     # DSQ must NOT count — they double-penalize reliable cars and
                     # inflate the field rate. Mirrors the corrected is_dnf rule in
                     # 11_actual_fantasy_points.py and what the MC models as a DNF.
+                    team = team_dnfs.setdefault(d.get("constructor") or d.get("constructor_id"), [0, 0])
+                    team[1] += 1
                     if d.get("is_dnf", False):
                         season_dnfs[did][0] += 1
+                        team[0] += 1
             except Exception:
                 continue
 
@@ -185,12 +193,23 @@ def calculate_risk_ratings(predictions: pd.DataFrame) -> dict[str, float]:
     PRIOR_K = 8                # prior strength in pseudo car-rounds (~half a season)
     PRIOR_FIELD_WEIGHT = 0.75  # prior = 0.75*field_rate + 0.25*driver-historical
     floor = 0.04               # no F1 car is truly below ~4% DNF risk
+    # Reliability belongs mostly to the car, so average the driver estimate with
+    # the team's shrunk season rate (two cars give twice the evidence).
+    # Walk-forward on 2026 R7-R25: Brier 0.1365 -> 0.1324.
+    TEAM_K = 16                # team-rate prior strength in pseudo car-rounds
+    TEAM_WEIGHT = 0.5
+    driver_team = (dict(zip(predictions["driver_id"], predictions["constructor_id"]))
+                   if "constructor_id" in predictions.columns else {})
     for driver_id in predictions["driver_id"].unique():
         hist_rate = historical_rates.get(driver_id, SEASON_DEFAULT_DNF / 100)
         prior = PRIOR_FIELD_WEIGHT * field_rate + (1 - PRIOR_FIELD_WEIGHT) * hist_rate
         season_dnf, season_races = season_dnfs.get(driver_id, [0, 0])
         # (season_races == 0 -> dnf_prob == prior, the natural no-data fallback)
         dnf_prob = (season_dnf + PRIOR_K * prior) / (season_races + PRIOR_K)
+        team_dnf, team_races = team_dnfs.get(driver_team.get(driver_id), [0, 0])
+        if team_races:
+            team_prob = (team_dnf + TEAM_K * field_rate) / (team_races + TEAM_K)
+            dnf_prob = (1 - TEAM_WEIGHT) * dnf_prob + TEAM_WEIGHT * team_prob
         # season_cap still guards the worst cars; floor keeps every car non-zero.
         risk[driver_id] = round(min(max(dnf_prob, floor), season_cap) * 100, 1)
 
@@ -345,6 +364,8 @@ def _build_recent_pts(current_round: int) -> dict[str, list[float]]:
         off_r = (official.get(str(rnd)) or {}).get("drivers", {}) or {}
         act = {}
         act_path = PREDICTIONS_DIR / f"round{rnd}" / "actual_fantasy_points.json"
+        if not act_path.exists():
+            act_path = WEB_DATA_DIR / f"actual_round{rnd}.json"
         if act_path.exists():
             try:
                 with open(act_path) as f:
@@ -444,6 +465,18 @@ def calculate_driver_fantasy(
         pc = grid - pr
         raw_fl[did] = _raw_fl_prob(pr)
         raw_dotd[did] = _raw_dotd_prob(pr, pc)
+
+    # Fan-vote prior: blend the heuristic with this season's earlier winners,
+    # matching the vote counts the Monte Carlo draws from.
+    dotd_sum = sum(raw_dotd.values()) or 1.0
+    wins = {}
+    for code in load_dotd_winners(round_num):
+        wins[code] = wins.get(code, 0) + 1
+    votes = sum(wins.values()) + DOTD_PRIOR_VOTES
+    for _, prow in predictions.iterrows():
+        did = prow["driver_id"]
+        code = str(prow.get("driver_abbrev") or jolpica_to_abbrev.get(did, did)).split("_")[0]
+        raw_dotd[did] = (wins.get(code, 0) + DOTD_PRIOR_VOTES * raw_dotd[did] / dotd_sum) / votes
 
     fl_sum = sum(raw_fl.values()) or 1.0
     fl_norm = {k: v / fl_sum for k, v in raw_fl.items()}

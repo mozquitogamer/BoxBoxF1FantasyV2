@@ -508,8 +508,10 @@ def build_predictions_json(round_num: int) -> dict | None:
                     entry["mc_total_p25"] = round(mc.get("mc_total_p25", 0), 1)
                     entry["mc_total_p75"] = round(mc.get("mc_total_p75", 0), 1)
                     entry["mc_total_p95"] = round(mc.get("mc_total_p95", 0), 1)
+                    if mc.get("mc_total_bins"):
+                        entry["mc_total_bins"] = mc["mc_total_bins"]
                     entry["mc_upside"] = round(mc.get("mc_upside", 0), 1)
-                    entry["mc_dnf_rate"] = round(mc.get("mc_dnf_rate", 0), 1)
+                    entry["mc_dnf_rate"] = round(mc.get("mc_dnf_rate", 0), 3)
                     entry["mc_overtakes_mean"] = round(mc.get("mc_overtakes_mean", 0), 1)
                     entry["mc_quali_pts_mean"] = round(mc.get("mc_quali_pts_mean", 0), 1)
                     entry["mc_race_pts_mean"] = round(mc.get("mc_race_pts_mean", 0), 1)
@@ -589,6 +591,8 @@ def build_predictions_json(round_num: int) -> dict | None:
             entry["mc_total_p25"] = round(mc_c.get("mc_total_p25", 0), 1)
             entry["mc_total_p75"] = round(mc_c.get("mc_total_p75", 0), 1)
             entry["mc_total_p95"] = round(mc_c.get("mc_total_p95", 0), 1)
+            if mc_c.get("mc_total_bins"):
+                entry["mc_total_bins"] = mc_c["mc_total_bins"]
             entry["mc_pit_stop_pts"] = round(mc_c.get("mc_pit_stop_pts", 0), 1)
             entry["mc_dnf_prob"] = round(mc_c.get("mc_dnf_prob", 0.02), 3)
             # Use MC mean as primary expected_points

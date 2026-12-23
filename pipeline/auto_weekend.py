@@ -292,9 +292,11 @@ def validate_forecast(event, started):
         raise ValueError('Fresh complete forecast was not generated')
     if event['phase'] == 'post_quali' and not (payload.get('final_fix') or {}).get('qualifying_locked'):
         raise PendingData('Qualifying is not locked in the simulation')
+    # A provider outage may reuse the round's last forecast, up to the shared age limit.
+    from pipeline.weather_forecast import MAX_FALLBACK_AGE
     weather = read_json(WEB_DATA_DIR / 'weather.json', {})
-    if weather.get('round') != event['round'] or instant(weather['last_updated']) < started.replace(microsecond=0):
-        raise ValueError('Fresh weather for the forecast round was not generated')
+    if weather.get('round') != event['round'] or instant(weather['last_updated']) < started - MAX_FALLBACK_AGE:
+        raise ValueError('No recent weather for the forecast round is available')
 
 
 def execute(event):

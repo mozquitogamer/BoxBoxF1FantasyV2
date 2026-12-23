@@ -4,6 +4,8 @@ import pytest
 
 from pipeline import build_v13_manager as v13
 
+pytestmark = pytest.mark.usefixtures("uncorrected_v13_history")
+
 
 def test_settlement_does_not_revalue_history_with_newer_prices(monkeypatch):
     original_load = v13._load_json
@@ -22,7 +24,9 @@ def test_settlement_does_not_revalue_history_with_newer_prices(monkeypatch):
 
 
 def test_missing_closing_snapshot_fails_instead_of_using_latest(monkeypatch):
-    monkeypatch.setattr(v13, "_load_json", lambda path: {"price_history": {}})
+    original_load = v13._load_json
+    monkeypatch.setattr(v13, "_load_json", lambda path: (
+        {"price_history": {}} if path.name == "fantasy_prices.json" else original_load(path)))
     with pytest.raises(ValueError, match="Missing closing price snapshot"):
         v13._price_after_round(15)
 

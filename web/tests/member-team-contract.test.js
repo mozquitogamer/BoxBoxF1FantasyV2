@@ -89,7 +89,8 @@ test('legacy primary Team 1 accepts round zero while explicit Team 2/3 rounds st
     assert.equal(normalizeOptionalRound(0), null);
     assert.equal(normalizeOptionalRound('0'), null);
     assert.equal(normalizeOptionalRound(14), 14);
-    assert.equal(normalizeOptionalRound(25), null);
+    assert.equal(normalizeOptionalRound(25), 25);
+    assert.equal(normalizeOptionalRound(31), null);
 });
 
 test('migration preserves unknown legacy finances and secures weekly history writes', () => {
@@ -165,6 +166,14 @@ test('save keeps legacy primary Team 1 distinct from explicit Team 2 and Team 3 
             { slot: 2, round: 14, primary: false },
             { slot: 3, round: 14, primary: false },
         ]);
+        const { CURRENT_SEASON } = require('../lib/season');
+        for (const [season, status] of [[CURRENT_SEASON + 1, 200], [CURRENT_SEASON + 2, 400]]) {
+            const res = mockServerResponse();
+            await teamHandler(request({ name: 'Next', spending_power_millions: 100, free_transfers: 2, assets, season, round: 1 }), res);
+            assert.equal(res.statusCode, status);
+        }
+        assert.deepEqual(rpcBodies.map(body => body.p_season),
+            [CURRENT_SEASON, CURRENT_SEASON, CURRENT_SEASON, CURRENT_SEASON + 1]);
     } finally {
         global.fetch = originalFetch;
         restoreEnv();

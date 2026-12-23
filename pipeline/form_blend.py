@@ -3,7 +3,7 @@
     blended = w * model + (1 - w) * form
 
 ``model`` is the Monte Carlo mean the export already publishes. ``form`` is an
-exponentially weighted mean (half-life 3 rounds) of the asset's official F1
+exponentially weighted mean (half-life 20 rounds) of the asset's official F1
 Fantasy points in earlier 2026 rounds; a driver with no history takes his
 current team's 2026 average per driver. Only official points from rounds that
 finished before this one are used, so the overlay is available at lock.
@@ -13,12 +13,13 @@ The whole simulated distribution is shifted by the same amount
 and interval widths are unchanged. ``projected_points`` (the deterministic
 "if the predicted order holds" score) is left alone.
 
-Evidence (accuracy lab, branch accuracy-lab, lab/reports/experiment_log.csv):
-weights chosen walk-forward on R10-R18 settled at 0.4 pre-FP and 0.5 post-FP and
-are re-chosen identically from R7-R22. On R19-R22 with frozen weights, pre-FP
-lineup points +29.5 per round and driver MAE -0.81; post-FP driver MAE -0.77,
-constructor MAE -1.11, lineup points unchanged. Post-quali is not blended:
-form knows nothing about the qualifying result that is already locked in.
+Settings were revised after a replay of 2026 R7-R25. A 20-round half-life beat
+the earlier 3-round one before and after practice, because one race says little
+about the next. Together with the retirement-order fix in 08, a 0.65 post-FP
+weight cut driver MAE from 11.06 to about 10.4 and constructor MAE from 17.29
+to about 15.6. The settings were chosen on those same races, so recheck them on
+2027 rounds. Post-quali is not blended: form knows nothing about the qualifying
+result that is already locked in.
 """
 from __future__ import annotations
 
@@ -30,8 +31,8 @@ from config.settings import SEED_DIR, WEB_DATA_DIR
 FORM_BLEND_TUNABLES = {
     "enabled": True,
     # Weight on the model. 1.0 = model only, 0.0 = form only. Missing phase = no blend.
-    "model_weight": {"pre_fp": 0.4, "post_fp": 0.5},
-    "half_life_rounds": 3.0,
+    "model_weight": {"pre_fp": 0.5, "post_fp": 0.65},
+    "half_life_rounds": 20.0,
 }
 
 DRIVER_SHIFT_FIELDS = (
@@ -117,6 +118,8 @@ def _shift(entry: dict, fields: tuple[str, ...], delta: float) -> None:
     for field in fields:
         if isinstance(entry.get(field), (int, float)):
             entry[field] = round(float(entry[field]) + delta, 1)
+    if entry.get("mc_total_bins"):
+        entry["mc_total_bins"] = [round(float(v) + delta, 1) for v in entry["mc_total_bins"]]
     price = entry.get("current_price") or 0
     if price > 0 and isinstance(entry.get("expected_points"), (int, float)):
         entry["value_score"] = round(entry["expected_points"] / price, 2)

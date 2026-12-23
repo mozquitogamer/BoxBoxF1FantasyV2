@@ -22,10 +22,10 @@ import hashlib
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import urlopen, Request
-from urllib.error import URLError
 
 # Fix Windows console encoding for emoji output
 if sys.platform == "win32":
@@ -40,6 +40,11 @@ from config.settings import (
     WEB_DATA_DIR,
 )
 from config.circuit_coordinates import get_circuit_location
+
+# A failed refresh may reuse the last forecast for the same round up to this age.
+# The six-hourly weather job normally leaves one far newer than this.
+MAX_FALLBACK_AGE = timedelta(hours=24)
+FETCH_ATTEMPTS = 3
 
 # WMO Weather interpretation codes → labels and icons
 WMO_CODES = {
@@ -131,13 +136,27 @@ def fetch_weather(lat: float, lon: float, timezone: str,
     url = f"https://api.open-meteo.com/v1/forecast?{params}"
 
     print(f"  Fetching: {url[:100]}...")
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            req = Request(url, headers={"User-Agent": "BoxBoxF1Fantasy/1.0"})
+            with urlopen(req, timeout=15) as resp:
+                return json.loads(resp.read().decode())
+        except (OSError, json.JSONDecodeError) as e:  # URLError and timeouts are OSErrors
+            print(f"  ERROR fetching weather (attempt {attempt}/{FETCH_ATTEMPTS}): {e}")
+            if attempt < FETCH_ATTEMPTS:
+                time.sleep(5 * attempt)
+    return None
+
+
+def recent_forecast(round_num: int, now: datetime | None = None) -> dict | None:
+    """Return the published forecast for a round if it is recent enough to reuse."""
     try:
-        req = Request(url, headers={"User-Agent": "BoxBoxF1Fantasy/1.0"})
-        with urlopen(req, timeout=15) as resp:
-            return json.loads(resp.read().decode())
-    except (URLError, json.JSONDecodeError, TimeoutError) as e:
-        print(f"  ERROR fetching weather: {e}")
+        saved = json.loads((WEB_DATA_DIR / "weather.json").read_text(encoding="utf-8"))
+        updated = datetime.fromisoformat(saved["last_updated"].replace("Z", "+00:00"))
+    except (OSError, ValueError, KeyError, AttributeError):
         return None
+    age = (now or datetime.now(timezone.utc)) - updated
+    return saved if saved.get("round") == round_num and age <= MAX_FALLBACK_AGE else None
 
 
 def classify_rain_risk(precip_prob: float) -> str:
@@ -414,6 +433,10 @@ def run_weather_forecast(round_num: int | None = None) -> dict:
     # Fetch weather
     api_data = fetch_weather(lat, lon, tz, start_date, end_date)
     if not api_data:
+        saved = recent_forecast(race["round"])
+        if saved:
+            print(f"Weather service unavailable. Keeping the forecast from {saved['last_updated']}.")
+            return saved
         print("Failed to fetch weather data.")
         return {}
 

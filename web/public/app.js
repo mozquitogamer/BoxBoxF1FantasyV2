@@ -4017,6 +4017,10 @@ function lineupScore(strategy, totalPoints, totalCost, allDrivers, constructorsL
     return totalPoints * 0.6 + value * 50;
 }
 
+function noNegativePoints(item, mean) {
+    return window.BoxBoxOptimizerScoring.noNegativePoints(item, mean);
+}
+
 function adjustedBasisPoints(item, chip) {
     return window.BoxBoxOptimizerScoring.adjustedBasisPoints(item, chip, optimizeBasis);
 }
@@ -5055,6 +5059,7 @@ window.BoxBoxTeamMemory = {
     apply: applySavedMemberTeam,
     applyOfficial: applyOfficialMemberTeam,
     currentRound: () => Number(data?.round || 0),
+    currentSeason: () => Number(data?.season) || undefined,
 };
 
 function compareNumeric(...values) {
@@ -5957,8 +5962,7 @@ function runTransferAdvisor() {
     function chipAdjustedPoints(picks, boostedId, secondBoostedId) {
         let total = 0;
         for (const p of picks) {
-            let pts = basisPoints(p);
-            if (chip === 'no_negative' && pts < 0) pts = 0;
+            let pts = adjustedBasisPoints(p, chip);
             if (p.driver_id === boostedId) {
                 pts *= (chip === '3x_boost' ? 3 : 2);
             } else if (p.driver_id === secondBoostedId) {
@@ -7103,6 +7107,8 @@ async function runMultiWeekPlanner() {
     const plannerDriverObjects = [...new Map(
         [...data.drivers, ...holdDriverObjects].map(item => [item.driver_id, item]),
     ).values()];
+    const driverAssetById = new Map(plannerDriverObjects.map(item => [item.driver_id, item]));
+    const constructorAssetById = new Map(data.constructors.map(item => [item.constructor_id, item]));
     const priceChangesByRound = projectPriceChangesForRounds(
         plannerDriverObjects, data.constructors, roundProjections,
     );
@@ -7348,13 +7354,14 @@ async function runMultiWeekPlanner() {
                         }
                     }
                 } else if (usedChip === 'no_negative') {
-                    // Recalculate with negative scores floored to 0
+                    // Value the protection over simulated outcomes. Future rounds
+                    // reuse the current round's spread around their own projection.
                     pts = 0;
                     for (const did of cand.drivers) {
-                        pts += Math.max(0, proj.drivers[did] || 0);
+                        pts += noNegativePoints(driverAssetById.get(did), proj.drivers[did] || 0);
                     }
                     for (const cid of cand.constructors) {
-                        pts += Math.max(0, proj.constructors[cid] || 0);
+                        pts += noNegativePoints(constructorAssetById.get(cid), proj.constructors[cid] || 0);
                     }
                 }
 

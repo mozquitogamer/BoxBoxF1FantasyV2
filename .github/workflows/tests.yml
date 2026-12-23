@@ -1,0 +1,41 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [master]
+    paths:
+      - 'config/**'
+      - 'pipeline/**'
+      - 'tests/**'
+      - 'web/api/**'
+      - 'web/lib/**'
+      - 'web/tests/**'
+      - 'web/public/*.js'
+      - 'infrastructure/**'
+      - 'requirements.txt'
+      - '.github/workflows/tests.yml'
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest tests -q
+  javascript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: for file in tests/*_test.js tests/smoke_app_js.js; do node "$file"; done
+        shell: bash
+      - run: node --test web/tests/*.test.js

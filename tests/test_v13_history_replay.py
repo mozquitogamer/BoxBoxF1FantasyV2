@@ -41,9 +41,12 @@ def test_active_replay_reconciles_scores_budget_and_chips():
     ledger = replay.v13._load_json(replay.ROOT / pointer["path"])
     replay.validate_ledger(ledger)
     public = replay.build_corrected_payload()
-    assert public["live_status"]["total_points"] == ledger["total_points"]
-    assert public["current_state"]["budget"] == ledger["state"]["budget"]
-    assert public["current_state"]["chips_used"] == ledger["chips_used"]
+    # The ledger is frozen where the correction was made; later rounds build on it.
+    settled = next(row for row in public["live_history"] if row["round"] == ledger["through_round"])
+    assert settled["cumulative_points"] == ledger["total_points"]
+    assert settled["budget_after"] == ledger["state"]["budget"]
+    assert ledger["chips_used"].items() <= public["current_state"]["chips_used"].items()
+    assert public["live_status"]["total_points"] == public["live_history"][-1]["cumulative_points"]
     for row in public["research_replay"]["rounds"] + public["live_history"]:
         decision = row["post_fp_final"]
         assert decision["projected_points"] == round(decision["projected_points_gross"] - decision["transfer_penalty"], 2)
